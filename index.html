@@ -2315,11 +2315,11 @@ row('Light or dark','Auto follows your phone or computer.',seg([['auto','Auto'],
 row('Colour theme','Sets the colours used across the app.',seg(Object.keys(PAL).map(function(k){return [k,PAL[k].name]}),S.palette,function(v){S.palette=v;S.accent=PAL[v].accent;theme();save();render();R()})),
 row('Highlight colour','Used for buttons and highlights.',swatches(PAL[S.palette].swatches,S.accent,function(c,live){S.accent=c;theme();save();if(!live)R()},S.accent)),
 row('Text size','Makes all the writing bigger or smaller.',seg([[.95,'Cosy'],[1,'Normal'],[1.15,'Big'],[1.3,'Extra big']],S.fs||1,function(v){S.fs=v;theme();save();R()}))]);
-sec('you','🧌','You & your app','Your picture and the app’s name',[
+sec('you','🧌','You & your app','Your picture and your account',[
 row('Account','A preview of accounts. Nothing leaves this device.',h('button',{type:'button',class:'btn sm',onclick:function(){done();acctHub()}},['Take a look'])),
 row('Profile picture','Shows on your profile card.',h('div',{class:'q'},[h('button',{type:'button',class:'btn pri sm',onclick:pickPhoto},['Upload photo']),S.photo?h('button',{type:'button',class:'btn sm',onclick:function(){S.photo='';save();render();R()}},['Use emoji']):null])),
 S.photo?null:row('Emoji picture','Used when you have no photo.',h('input',{class:'f sinp','aria-label':'Emoji picture',value:S.avatar||'',placeholder:'😎',oninput:function(e){S.avatar=e.target.value;save()}})),
-row('App name','The name at the top of the app.',h('input',{class:'f sinp','aria-label':'App name',value:S.appName||'GOBBO',oninput:function(e){S.appName=e.target.value;save()}})),
+
 row('Logo colour','Auto picks one that suits the background.',seg(['auto','lime','pink','blue','white','black'].map(function(k){return [k,k.charAt(0).toUpperCase()+k.slice(1)]}),S.logo||'auto',function(v){S.logo=v;save();render();R()})),
 row('“+ Add” button colour','The button you use to add new entries.',swatches(['#C5F400','#F0AFD2','#9FB9DA','#FFE7A0','#B8DCCB','#9B7BD1','#FF5D73','#E8590C','#2D9CFF','#371717'],S.addColor,function(c,live){S.addColor=c;theme();save();if(!live)R()},S.addColor||'#9B7BD1',function(){S.addColor='';theme();save();R()}))]);
 var hb=h('div');arrangeUI(hb,R);var sb=h('div'),hs=[].slice.call(hb.children),cut=hs.findIndex(function(x){return x.tagName==='H3'&&/Sidebar/.test(x.textContent)});if(cut>0)hs.slice(cut+1).forEach(function(x){sb.appendChild(x)});if(cut>=0)hs[cut].remove();if(hb.firstChild&&hb.firstChild.tagName==='H3')hb.firstChild.remove();
@@ -2347,7 +2347,7 @@ sec('spaces','✨','New space','Make a new page for anything',[h('button',{type:
 d.appendChild(h('p',{class:'snote',text:'🔒 Your entries are saved on this device and, when you’re signed in to Claude, to your account too, so they follow you to other devices.'}));
 if(_setTop)setTimeout(function(){d.scrollTop=_setTop},0)})}
 function settingsOld(){drawer('🎨 Make it mine',function(d,done,re){
-d.appendChild(h('h3',{text:'App Name'}));d.appendChild(h('input',{class:'f','aria-label':'App name',value:S.appName||'GOBBO',oninput:function(e){S.appName=e.target.value;save()}}));
+
 d.appendChild(h('h3',{text:'Goblin Doubloons'}));d.appendChild(h('div',{class:'q'},[[false,'On'],[true,'Off']].map(function(o){var on=!!S.rewardsOff===o[0];return h('button',{class:'btn sm','aria-pressed':String(on),onclick:function(){S.rewardsOff=o[0];save();render();re()}},[(on?'✓ ':'')+o[1]])})));
 d.appendChild(h('h3',{text:'Bank Holidays (England & Wales)'}));d.appendChild(h('div',{class:'q'},[[false,'Show'],[true,'Hide']].map(function(o){var on=!!S.noBank===o[0];return h('button',{class:'btn sm','aria-pressed':String(on),onclick:function(){S.noBank=o[0];save();render();re()}},[(on?'✓ ':'')+o[1]])})));
 d.appendChild(h('h3',{text:'Add Button Colour'}));var ab=h('div');['#F0AFD2','#9FB9DA','#FFE7A0','#B8DCCB','#9B7BD1','#FF5D73','#E8590C','#2D9CFF','#C2255C','#371717'].forEach(function(c){ab.appendChild(h('button',{class:'sw','aria-label':'Add button colour '+c,style:'background:'+c,onclick:function(){S.addColor=c;theme();save()}}))});
@@ -3687,7 +3687,7 @@ function find(t){return all.filter(function(x){var b=x.querySelector('summary b'
 function mkSub(ico,ttl,sub,kids){return h('details',{class:'sset ssub'},[h('summary',{},[h('span',{class:'sico',text:ico,'aria-hidden':'true'}),h('span',{class:'stl'},[h('b',{text:ttl}),h('small',{text:sub})]),h('span',{class:'schev','aria-hidden':'true',text:'›'})]),h('div',{class:'sbody'},kids)])}
 function grp(id,ico,ttl,sub,parts){var body=h('div',{class:'sbody sgb'});parts.forEach(function(p){if(!p)return;if(typeof p==='string'){body.appendChild(h('div',{class:'sglbl',text:p}));return}p.classList.add('ssub');body.appendChild(p)});var g=h('details',{class:'sset sgrp'},[h('summary',{},[h('span',{class:'sico',text:ico,'aria-hidden':'true'}),h('span',{class:'stl'},[h('b',{text:ttl}),h('small',{text:sub})]),h('span',{class:'schev','aria-hidden':'true',text:'›'})]),body]);if(_sgOpen[id])g.open=true;g.addEventListener('toggle',function(){_sgOpen[id]=g.open?1:0});return g}
 var look=find('Look & feel'),you=find('You & your app'),hs=find('Home page cards'),ho=find('Home page order'),so=find('Sidebar order'),cc=find('Card colours'),ch=find('Your companion'),anchor=look||all[0];
-var ph=h('span');anchor.parentNode.insertBefore(ph,anchor);var brand=null;if(you){var rows=[].slice.call(you.querySelectorAll('.sbody > .srow')).filter(function(r){var b=r.querySelector('.stxt b');return b&&/^(App name|Logo colour|“\+ Add” button colour)$/.test(b.textContent)});if(rows.length){brand=mkSub('🏷️','App name & logo','What the app is called and its colours',rows);brand.addEventListener('toggle',function(){_sgOpen.brand=brand.open?1:0});if(_sgOpen.brand)brand.open=true}
+var ph=h('span');anchor.parentNode.insertBefore(ph,anchor);var brand=null;if(you){var rows=[].slice.call(you.querySelectorAll('.sbody > .srow')).filter(function(r){var b=r.querySelector('.stxt b');return b&&/^(App name|Logo colour|“\+ Add” button colour)$/.test(b.textContent)});if(rows.length){brand=mkSub('🏷️','Logo & colours','The logo and button colours',rows);brand.addEventListener('toggle',function(){_sgOpen.brand=brand.open?1:0});if(_sgOpen.brand)brand.open=true}
  var yb=you.querySelector('summary b'),ys=you.querySelector('summary small'),yi=you.querySelector('summary .sico');if(yb)yb.textContent='You & your account';if(ys)ys.textContent='Account, picture and the welcome tour';if(yi)yi.textContent='🙋'}
 var cust=grp('cust','🎨','Customise','How it looks, how it’s laid out, and your companion',['Look',look,brand,cc,ch,'Arrange',hs,ho,so]);
 ph.parentNode.replaceChild(cust,ph);
@@ -8270,6 +8270,7 @@ function run(){try{if(!touch())return;var m=document.querySelector('main');if(!m
 }catch(e){}}
 var or=render;render=function(){var r=or.apply(this,arguments);run();return r};setTimeout(run,0);
 })();
+S.appName='GOBBO';try{document.title='GOBBO'}catch(e){}
 
 /* ===== Stage 12: real accounts (Supabase). Only active on Gobbo's own web address. ===== */
 (function(){
