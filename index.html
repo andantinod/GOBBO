@@ -2231,6 +2231,9 @@ html.calm .sbcard,body.calm .sbcard{animation:none}
 
 .stools .sblogout{grid-column:1/-1;background:#FFF3DC;border:2px solid #371717;font-weight:700}
 
+.sbkeep{display:flex;align-items:center;gap:8px;font-size:.9em;cursor:pointer;min-height:32px;margin:-2px 0 2px}
+.sbkeep input{width:20px;height:20px;accent-color:#371717;margin:0;flex:none}
+
 </style>
 </head>
 <body>
@@ -8371,7 +8374,11 @@ var SB_URL='https://ivxvogbhsuughxptrkhf.supabase.co',SB_KEY='sb_publishable_VGi
 var host=location.hostname||'';
 var ON=(location.protocol==='https:'&&!/claude|anthropic|usercontent/i.test(host))||/[?&]sb=1\b/.test(location.search);
 if(!ON||!window.supabase||!window.supabase.createClient)return;
-var sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'gobbo-auth'}});
+var KEEP='gobbo-keep';function keepOn(){return localStorage.getItem(KEEP)!=='0'}
+var authStore={getItem:function(k){var v=localStorage.getItem(k);return v!=null?v:sessionStorage.getItem(k)},
+ setItem:function(k,v){if(keepOn()){localStorage.setItem(k,v);sessionStorage.removeItem(k)}else{sessionStorage.setItem(k,v);localStorage.removeItem(k)}},
+ removeItem:function(k){localStorage.removeItem(k);sessionStorage.removeItem(k)}};
+var sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'gobbo-auth',storage:authStore}});
 var user=null,pushT=null,lastPushed='',chan=null,pending=null,LOCAL_ONLY='gobbo-local-only',BK_DAY='gobbo-backup-day',OWNER='gobbo-owner',ready=false,welWait=!localStorage.getItem('gobbo-local-only');
 window.gobboUser=function(){return user};
 window.__sb=sb;
@@ -8551,12 +8558,14 @@ function openAuth(mode){closeAuth();mode=mode||'in';document.documentElement.cla
   var pw=(m==='in'||m==='up'||m==='new')?field(m==='in'?'Password':'New password','password',m==='in'?'current-password':'new-password',m==='in'?'':'At least 8 characters'):null;
   if(em)f.appendChild(em);if(pw)f.appendChild(pw);
   var go=h('button',{type:'submit',class:'btn pri sbgo'},[m==='up'?'Create account':m==='reset'?'Send reset link':m==='new'?'Save new password':'Sign in']);
+  var keep=null;if(m==='in'||m==='up'){keep=h('input',{type:'checkbox',id:'sbkeep'});keep.checked=keepOn();f.appendChild(h('label',{class:'sbkeep',for:'sbkeep'},[keep,h('span',{text:'Keep me signed in on this device'})]))}
   f.appendChild(go);f.appendChild(msg);
   function say(t,bad){msg.textContent=t;msg.classList.toggle('bad',!!bad)}
   f.addEventListener('submit',async function(e){e.preventDefault();var email=em&&em.inp.value.trim(),pass=pw&&pw.inp.value;
    if(em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){say('That email doesn’t look quite right.',1);em.inp.focus();return}
    if(pw&&m!=='in'&&pass.length<8){say('Passwords need at least 8 characters.',1);pw.inp.focus();return}
    if(pw&&m==='in'&&!pass){say('Pop your password in.',1);pw.inp.focus();return}
+   if(keep){if(keep.checked)localStorage.removeItem(KEEP);else localStorage.setItem(KEEP,'0')}
    go.disabled=true;say('One moment…');var back=location.origin+location.pathname,r;
    try{
     if(m==='in')r=await sb.auth.signInWithPassword({email:email,password:pass});
@@ -8576,7 +8585,7 @@ function openAuth(mode){closeAuth();mode=mode||'in';document.documentElement.cla
   else if(m!=='new')links.appendChild(h('button',{type:'button',class:'sblink',onclick:function(){draw('in')}},['I already have an account']));
   card.appendChild(links);
   if(m!=='new')card.appendChild(h('button',{type:'button',class:'sbskip',onclick:function(){localStorage.setItem(LOCAL_ONLY,'1');closeAuth()}},['Not now, just use this device']));
-  card.appendChild(h('p',{class:'sbfine',text:'Your things stay on this device too. Signing in keeps them safe and the same on every device.'}));
+  card.appendChild(h('p',{class:'sbfine',text:'An account keeps your things safe and the same on every device.'}));
   setTimeout(function(){var i=card.querySelector('input');if(i&&!matchMedia('(pointer:coarse)').matches)i.focus()},60);
  }
  draw(mode);
@@ -8620,6 +8629,7 @@ sb.auth.onAuthStateChange(function(ev,session){
 });
 sb.auth.getSession().then(function(r){var s=r.data&&r.data.session;
  if(s&&s.user)return;
+ if(!keepOn()&&localStorage.getItem(OWNER)){try{localStorage.removeItem(KEY);localStorage.removeItem(OWNER);localStorage.removeItem(KEEP)}catch(e){}location.reload();return}
  if(/type=recovery/.test(location.hash))return;
  if(!localStorage.getItem(LOCAL_ONLY))openAuth(S.welcome?'in':'up');
 });
