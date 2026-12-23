@@ -2112,6 +2112,34 @@ body.plain .page .bar .q>.btn.hbtn{border-color:currentColor!important}
  .bnav2 .bn.add .bni{background:#C5F400!important}
 }
 
+/* onboarding pop-ups: everything fits, no scrolling on normal screens */
+@media (min-width:760px){
+ .wcard:has(.wrows),.wcard:has(.wpacks){width:min(780px,92vw)!important;max-width:780px!important}
+ .wcard .wrows,.wcard .wpacks{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important}
+ .wcard .wrows>.wrow{margin:0!important}
+ .wcard .wrows>.wrow:last-child:nth-child(odd),.wcard .wpacks>.wpack:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media (max-height:700px){
+ .wcard .wemo{display:none}
+ .wcard .wrow small{display:none}
+ .wcard .wart svg,.wcard .wart img{max-height:110px;width:auto}
+ .wcard .wpack small{display:none}
+}
+@media (max-height:700px) and (max-width:600px){
+ .wcard{padding-left:14px!important;padding-right:14px!important}
+ .wcard h1{font-size:1.15em!important;margin:4px 0!important}
+ .wcard p.wsm{font-size:.82em!important;margin:2px 0 6px!important}
+ .wcard .wrows{gap:6px!important}
+ .wcard .wrow{padding:7px 10px!important;gap:4px!important}
+ .wcard .segb{min-height:34px!important;padding:3px 10px!important;font-size:.85em!important}
+ .wcard .wcomp{gap:6px!important}
+ .wcard .wch{padding:6px!important}
+ .wcard .wch>:first-child{zoom:.8}
+ .wcard .wpages{gap:5px!important}
+ .wcard .wpg{min-height:34px!important;padding:3px 10px!important;font-size:.85em!important}
+ .wcard .wbtns{margin-top:8px!important}
+}
+
 /* Accounts: welcome and sign-in */
 html.sbopen,html.sbopen body{overflow:hidden}
 .sbauth{position:fixed;inset:0;z-index:2147483000;background:#F4EFFA;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));overflow-y:auto}
@@ -2173,7 +2201,7 @@ html.calm .sbcard,body.calm .sbcard{animation:none}
  .c0{background:#E7F7C6}.c1{background:#EADFFB}.c2{background:#FFF0C2}.c3{background:#DDEFFB}.c4{background:#DDF3E4}.c5{background:#FCE1EC}.c6{background:#FFF6DF}
  .sbfi{flex:none;width:clamp(30px,4.4vh,40px);height:clamp(30px,4.4vh,40px);border-radius:12px;background:#fff;border:2px solid #371717;display:grid;place-items:center}
  .sbico{width:72%;height:72%}
- .sbside{position:absolute;left:50%;top:calc(var(--crest) + var(--H) * .06);transform:translateX(-50%);width:clamp(320px,28vw,380px);z-index:5;padding:0;display:block}
+ .sbside{position:absolute;left:50%;top:calc(var(--crest) + var(--H) * .06);transform:translateX(-50%);width:clamp(340px,32vw,450px);z-index:5;padding:0;display:block}
  .sbside .sbcard{box-shadow:0 6px 0 #371717;padding:16px 20px 10px;max-width:none}
  .sbside .sbgob{display:none}
  .sbside .sbttl{font-size:1.25em;margin-top:0}
@@ -2203,7 +2231,7 @@ html.calm .sbcard,body.calm .sbcard{animation:none}
 }
 @media (prefers-reduced-motion:reduce){.sbpk{transition:none}}
 
-@media (min-width:901px) and (max-height:860px){
+@media (min-width:901px) and (max-height:980px){
  .sbside .sbcard{padding:12px 18px 8px}
  .sbside .sbttl{font-size:1.1em;margin-bottom:2px}
  .sbside .sbfield label{font-size:.82em;margin-bottom:2px}
@@ -2243,6 +2271,30 @@ html.calm .sbcard,body.calm .sbcard{animation:none}
 .sbauth .sbin::placeholder{color:#7A6A6A!important;opacity:1}
 .sbauth .sbgo{background:#C5F400!important;color:#371717!important;border-color:#371717!important}
 @media (max-width:900px){.sbauth{background:#F6EFFF!important}}
+
+/* policies viewer */
+.sbdocw{padding:12px}
+.sbdoc{max-width:720px!important;width:min(720px,100%);max-height:min(88vh,900px);display:flex;flex-direction:column;padding:0!important;overflow:hidden}
+.sbdochead{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:2px solid #371717;background:#FFF3DC!important;flex-wrap:wrap}
+.sbdoctabs{display:flex;gap:6px;flex-wrap:wrap}
+.sbdoctab{font:inherit;font-size:.85em;font-weight:700;border:2px solid #371717;border-radius:999px;background:#fff;color:#371717;padding:5px 12px;min-height:34px;cursor:pointer}
+.sbdoctab.on{background:#C5F400}
+.sbdocx{flex:none}
+.sbdocbody{overflow:auto;padding:6px 22px 22px;line-height:1.55;-webkit-overflow-scrolling:touch}
+.sbdocbody h2{font-size:1.4em;margin:12px 0 4px}
+.sbdocbody h3{font-size:1.05em;margin:18px 0 4px}
+.sbdocbody p{margin:0 0 8px}
+.sbagree span{line-height:1.4}
+.sbagree{align-items:flex-start}
+.sbagree input{margin-top:2px}
+.sbtxtlink{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer;font-weight:700}
+.sblegal{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center}
+@media (min-width:901px){.sbside .sblegal{display:none}}
+.sbdanger{border-color:#B3261E!important;color:#B3261E!important}
+@media (max-width:600px){.sbdocw{padding:0;place-items:end stretch}.sbdoc{max-height:92vh;border-radius:22px 22px 0 0!important}.sbdocbody{padding:4px 16px 20px}}
+.sbdoc .sbdocx{background:#fff!important;color:#371717!important;border:2px solid #371717!important;min-height:36px}
+@media (min-width:901px){.sbside .sbagree{font-size:.8em}.sbside .sbkeep{min-height:26px}.sbside .sblinks{gap:0 14px!important;flex-direction:row!important;flex-wrap:wrap;justify-content:center}}
+@media (min-width:901px) and (max-height:700px){.sbauth{--crest:calc(var(--H) * .36)}.sbside{top:calc(var(--crest) + var(--H) * .02)!important}.sbside .sbcard{zoom:.9}}
 
 </style>
 </head>
@@ -2422,6 +2474,7 @@ row('Colour theme','Sets the colours used across the app.',seg(Object.keys(PAL).
 row('Highlight colour','Used for buttons and highlights.',swatches(PAL[S.palette].swatches,S.accent,function(c,live){S.accent=c;theme();save();if(!live)R()},S.accent)),
 row('Text size','Makes all the writing bigger or smaller.',seg([[.95,'Cosy'],[1,'Normal'],[1.15,'Big'],[1.3,'Extra big']],S.fs||1,function(v){S.fs=v;theme();save();R()}))]);
 sec('you','🧌','You & your app','Your picture and your account',[
+row('Privacy & your data','Policies, download or delete your data.',h('button',{type:'button',class:'btn sm',onclick:function(){done();window.gobboLegal()}},['Open'])),
 row('Account','Your login, password and logging out.',h('button',{type:'button',class:'btn sm',onclick:function(){done();acctHub()}},['Open'])),
 row('Profile picture','Shows on your profile card.',h('div',{class:'q'},[h('button',{type:'button',class:'btn pri sm',onclick:pickPhoto},['Upload photo']),S.photo?h('button',{type:'button',class:'btn sm',onclick:function(){S.photo='';save();render();R()}},['Use emoji']):null])),
 S.photo?null:row('Emoji picture','Used when you have no photo.',h('input',{class:'f sinp','aria-label':'Emoji picture',value:S.avatar||'',placeholder:'😎',oninput:function(e){S.avatar=e.target.value;save()}})),
@@ -3699,10 +3752,10 @@ function welSkip(lbl){return h('button',{type:'button',class:'btn wskip',onclick
 function welReplay(){S.welSeen=[];_wG={};var L2=document.getElementById('layer2');if(L2)L2.textContent='';welStartPg();var dd=document.querySelector('.wpk .wdots');if(dd)dd.remove()}
 function welStart(){S.charAsked=1;S.welSeen=[];_wG={};var L2=document.getElementById('layer2');if(L2)L2.textContent='';
 welCard(0,[h('div',{class:'wart','data-keep':'1'},[chDraw('gobbo',function(){_wOver={};try{return goblin('',null,'happy',150)}finally{_wOver=null}})]),h('h1',{text:'Hello! I’m Gobbo.','data-keep':'1'}),h('p',{class:'wslogan',text:'Less chaos, more questing.','data-keep':'1'}),h('p',{text:'Your neurodivergent-friendly companion for everyday organisation. A calm place to keep life’s bits and bobs, so your brain doesn’t have to hold them all at once.','data-keep':'1'}),h('p',{class:'wsm',text:'Want a quick look around? It takes about a minute, and you can stop whenever you like.','data-keep':'1'})],[welSkip(),h('button',{type:'button',class:'btn pri',onclick:welName},['Show me around ✨'])])}
-function welName(){var inp=h('input',{class:'f',value:S.name||'',placeholder:'Your name or nickname','aria-label':'Your name',onkeydown:function(e){if(e.key==='Enter')go()}});function go(){var v=inp.value.trim();if(v){S.name=v;save()}welComp()}
-welCard(1,[h('div',{class:'wemo',text:'👋','aria-hidden':'true'}),h('h1',{text:'What should I call you?'}),h('p',{class:'wsm',text:'Just a first name or nickname. Your companion will use it to say hello.'}),inp],[h('button',{type:'button',class:'btn wskip',onclick:welComp},['Skip this']),h('button',{type:'button',class:'btn pri',onclick:go},['Next'])])}
+function welName(){var inp=h('input',{class:'f',value:S.name||'',placeholder:'Your name or nickname','aria-label':'Your name',onkeydown:function(e){if(e.key==='Enter')go()}});function go(){var v=inp.value.trim();if(v){S.name=v;save()}welComfy()}
+welCard(1,[h('div',{class:'wemo',text:'👋','aria-hidden':'true'}),h('h1',{text:'What should I call you?'}),h('p',{class:'wsm',text:'Just a first name or nickname. Your companion will use it to say hello.'}),inp],[h('button',{type:'button',class:'btn wskip',onclick:welComfy},['Skip this']),h('button',{type:'button',class:'btn pri',onclick:go},['Next'])])}
 function welComp(){var cur=chKey(),g=h('div',{class:'wcomp','data-keep':'1'});CHK.forEach(function(k){var c=CH[k],b=h('button',{type:'button',class:'wch'+(k===cur?' on':''),'aria-pressed':String(k===cur),onclick:function(){cur=k;[].forEach.call(g.children,function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false')});b.classList.add('on');b.setAttribute('aria-pressed','true');try{yippee(k)}catch(e){}}},[chDraw(k,function(){_wOver={};try{return goblin('',null,'happy',74)}finally{_wOver=null}}),h('b',{text:c.n}),h('small',{text:c.ic+' '+c.sp.charAt(0).toUpperCase()+c.sp.slice(1)})]);g.appendChild(b)});
-welCard(2,[h('h1',{text:'Who would you like for company?'}),h('p',{class:'wsm',text:'Your companion cheers you on and writes you letters. You can change any time in Settings.'}),g],[h('button',{type:'button',class:'btn wskip',onclick:welComfy},['Skip this']),h('button',{type:'button',class:'btn pri',onclick:function(){if(cur!==chKey()){chPick(cur);var L2=document.getElementById('layer2');if(L2)L2.textContent=''}welComfy()}},['Next'])])}
+welCard(3,[h('h1',{text:'Who would you like for company?'}),h('p',{class:'wsm',text:'Your companion cheers you on and writes you letters. You can change any time in Settings.'}),g],[h('button',{type:'button',class:'btn wskip',onclick:function(){render();welPacks()}},['Skip this']),h('button',{type:'button',class:'btn pri',onclick:function(){if(cur!==chKey()){chPick(cur);var L2=document.getElementById('layer2');if(L2)L2.textContent=''}render();welPacks()}},['Next'])])}
 var PACKS=[['pets','🐶','Pet care','Your pet’s details, vet, insurance and appointments.',['dog','dogcare']],['money','💷','Money','Debts, savings pots, spending and bills.',['money','spend','bills','wants']],['fam','👪','Family & friends','People, birthdays, gifts and Christmas.',['people','bday','xmas']],['music','🎵','Music','A song bank and a playlist planner.',['songs','playlists']],['writing','✍️','Writing','Plan a book or story, chapter by chapter.',['novel']]];
 function packOn(p){return p[4].some(function(id){var s=sp(id);return s&&!s.hidden})}
 function packHas(p){return p[4].some(function(id){var s=sp(id);return !!s})}
@@ -3710,13 +3763,13 @@ function packRows(p){return p[4].reduce(function(a,id){var s=sp(id);return a+(s?
 function packSet(p,on){p[4].forEach(function(id){var s=sp(id);if(!s)return;if(on){if(s.offByMe){delete s.offByMe;s.hidden=false}}else if(!s.hidden){s.hidden=1;s.offByMe=1}})}
 function welComfy(){function seg(lbl,hint,opts,cur,pick){return h('div',{class:'wrow'},[h('div',{class:'wrt'},[h('b',{text:lbl}),hint?h('small',{text:hint}):h('span')]),h('div',{class:'seg',role:'group','aria-label':lbl},opts.map(function(o){var on=String(cur)===String(o[0]);return h('button',{type:'button',class:'segb','aria-pressed':String(on),onclick:function(){pick(o[0]);save();try{theme()}catch(e){}welComfy()}},[o[1]])}))])}
 var dk=S.theme||'auto';
-welCard(3,[h('div',{class:'wemo',text:'🌿','aria-hidden':'true'}),h('h1',{text:'Make it comfy'}),h('p',{class:'wsm',text:'A few settings to suit you. You can change any of these later in Settings.'}),h('div',{class:'wrows'},[
+welCard(2,[h('div',{class:'wemo',text:'🌿','aria-hidden':'true'}),h('h1',{text:'Make it comfy'}),h('p',{class:'wsm',text:'A few settings to suit you. You can change any of these later in Settings.'}),h('div',{class:'wrows'},[
 seg('Sound effects','Little 8-bit sounds for special moments. They’re rare.',[[0,'🔇 Off'],[1,'🔊 On']],S.sfx?1:0,function(v){S.sfx=!!v;if(v)try{sfx('yay')}catch(e){}}),
 seg('Movement','Less movement calms animations right down.',[['auto','Normal'],['less','Less movement']],S.motion||'auto',function(v){S.motion=v}),
 seg('Celebrations','Confetti and pop-ups when you finish things.',[[0,'Show'],[1,'Keep it quiet']],S.quietFx?1:0,function(v){S.quietFx=!!v}),
 seg('Text size','',[[.95,'Cosy'],[1,'Normal'],[1.15,'Big'],[1.3,'Extra big']],S.fs||1,function(v){S.fs=v}),
 seg('Light or dark','',[['auto','Auto'],['light','☀️ Light'],['dark','🌙 Dark']],dk,function(v){S.theme=v})])],
-[h('button',{type:'button',class:'btn pri',onclick:function(){render();welPacks()}},['Next'])])}
+[h('button',{type:'button',class:'btn pri',onclick:function(){render();welComp()}},['Next'])])}
 function welPacks(){var fresh=(typeof _gFresh!=='undefined'&&_gFresh),sel={},g=h('div',{class:'wpacks'});
 PACKS.forEach(function(p){if(!packHas(p))return;sel[p[0]]=fresh?false:packOn(p);var n=fresh?0:packRows(p),b=h('button',{type:'button',class:'wpack'+(sel[p[0]]?' on':''),'aria-pressed':String(sel[p[0]]),onclick:function(){sel[p[0]]=!sel[p[0]];b.classList.toggle('on',sel[p[0]]);b.setAttribute('aria-pressed',String(sel[p[0]]));tk.textContent=sel[p[0]]?'✓':'+';kp.hidden=sel[p[0]]||!n}}),tk=h('span',{class:'wtk','aria-hidden':'true',text:sel[p[0]]?'✓':'+'}),kp=h('small',{class:'wkeep',hidden:true,text:'Your '+n+' saved '+(n===1?'entry stays':'entries stay')+' safe. You can bring it back any time.'});
 [h('span',{class:'wpe',text:p[1],'aria-hidden':'true'}),h('span',{class:'wpt'},[h('b',{text:p[2]}),h('small',{text:p[3]}),kp]),tk].forEach(function(x){b.appendChild(x)});g.appendChild(b)});
@@ -8378,6 +8431,64 @@ var or=render;render=function(){var r=or.apply(this,arguments);run();return r};s
 })();
 S.appName='GOBBO';try{document.title='GOBBO'}catch(e){}
 
+/* legal.js: GOBBO's UK policies (web build only). Plain-language, matched to what the app actually does. */
+var GOBBO_OWNER='the GOBBO team',GOBBO_ADDR='',GOBBO_MAIL='hello@gobbo.uk',GOBBO_UPDATED='23 December 2026',GOBBO_MINAGE=16;
+var LEGAL={
+privacy:{t:'Privacy policy',s:[
+['Who we are',['GOBBO (gobbo.uk) is a small independent app run from the UK. For the purposes of UK data protection law (the UK GDPR and the Data Protection Act 2018), we are the “controller” of your personal information.','Contact: '+GOBBO_MAIL+'.']],
+['The short version',['We only collect what Gobbo needs to work. We never sell your information, never show you adverts and never use tracking or analytics. Only you can see the things you add. You can download or delete everything at any time from Settings → Privacy & your data.']],
+['What we collect',['Your account: your email address and your password. Your password is never stored as you typed it; our provider stores only a secure scrambled version (a “hash”) that can’t be turned back into your password.',
+ 'The things you add: everything you put into Gobbo, for example your name or nickname, to-dos, habits, notes and brain dumps, calendar entries, birthdays, people and gift lists, money and budgeting entries, pet details, music lists, your profile picture, “About me” answers, your companion, rewards, decorations and your settings.',
+ 'Technical information: when you use the site, our hosting and database providers automatically record basic technical details such as your IP address, browser type and the time of your visit, to keep the service secure and working. We don’t use this to track you.',
+ 'Emails we send you: account emails only (confirming your email address and resetting your password). We don’t send marketing emails.']],
+['Information about your health',['Gobbo is designed with ADHD and neurodivergent people in mind, and some things you choose to add (for example how you’re feeling, which mode you’re using, or notes about your health) could count as health information, which the law treats as extra sensitive.','We only store this because you choose to add it, and we only use it to show it back to you. When you create an account, we ask for your explicit consent to this. You can withdraw that consent at any time by deleting the information or deleting your account.']],
+['Why we use it (our lawful bases)',['To provide Gobbo to you (contract): storing your account and the things you add, keeping them in sync across your devices, and sending account emails.',
+ 'Explicit consent: for any health-related information you choose to add.',
+ 'Legitimate interests: keeping the service secure, preventing misuse and fixing problems, using the technical information above.',
+ 'Legal obligation: if we are ever legally required to keep or share information.']],
+['If you don’t make an account',['If you choose “just use this device”, everything stays in your browser’s storage on that device and is never sent to us. Clearing your browser data will delete it, so we recommend making an account to keep it safe.']],
+['Who we share it with',['We never sell or rent your information. We use a small number of trusted service providers (“processors”) who handle it only on our instructions:',
+ 'Supabase: our database and login provider. Your account and Gobbo data are stored in their London (UK) data centre.',
+ 'Netlify: hosts the gobbo.uk website and handles technical logs of visits.',
+ 'Our email provider: sends account emails such as confirmations and password resets.',
+ 'Google Fonts: only if you use “print” or “save as PDF” in the Almanac, your browser downloads the fonts from Google, which sees your IP address.',
+ 'Some of these companies are based in the US or may access data from outside the UK. Where that happens, the transfer is protected by the legal safeguards UK law requires, such as the UK International Data Transfer Addendum or the UK–US Data Bridge.']],
+['How long we keep it',['We keep your account and Gobbo data for as long as you have an account. Gobbo also keeps up to 30 automatic backups of your data, so you can be helped if something goes wrong; these are deleted with your account.',
+ 'When you delete your account, your account, your data and your backups are deleted straight away. Copies may remain in our providers’ own security backups for a short time (usually no more than a few weeks) before being overwritten.',
+ 'If an account is unused for 3 years, we may email you and then delete it.']],
+['Keeping it safe',['Your data is encrypted while it travels (HTTPS) and when stored. Database rules make sure each person can only ever read and change their own data. Nobody at Gobbo looks at the things you add unless you ask us to help with a problem and give us permission.']],
+['Your rights',['Under UK law you have the right to: access a copy of your information; correct it; delete it; restrict or object to how we use it; take it with you (data portability); and withdraw consent at any time.',
+ 'You can do most of this yourself in Settings → Privacy & your data (download my data, delete my account). For anything else, email '+GOBBO_MAIL+'. We will reply within one month. We won’t charge you.']],
+['Complaints',['If you’re unhappy with how we’ve handled your information, please tell us first at '+GOBBO_MAIL+' with “Complaint” in the subject. We will acknowledge your complaint within 30 days, look into it and let you know the outcome without undue delay.',
+ 'You also have the right to complain to the Information Commissioner’s Office (ICO): ico.org.uk/make-a-complaint, or call 0303 123 1113.']],
+['Children',['Gobbo is for people aged '+GOBBO_MINAGE+' and over. We don’t knowingly hold accounts for anyone younger. If you think a child under '+GOBBO_MINAGE+' has made an account, email us and we will delete it.']],
+['Changes',['If we change this policy in a way that matters, we will tell you in the app before it takes effect. Last updated: '+GOBBO_UPDATED+'.']]]},
+terms:{t:'Terms of use',s:[
+['About these terms',['These terms are an agreement between you and GOBBO (“we”), a small independent app run from the UK (email: '+GOBBO_MAIL+'). By creating an account or using gobbo.uk you agree to them. Please also read our Privacy policy, which explains how we look after your information.']],
+['Who can use Gobbo',['You must be '+GOBBO_MINAGE+' or over. You must give a real email address you can access, and keep your password private. You’re responsible for what happens under your account, so let us know straight away if you think someone else has used it.']],
+['What Gobbo is (and isn’t)',['Gobbo is a free personal organiser with game-like features. It is not medical, mental-health, financial, legal or professional advice, and it is not a replacement for a doctor, therapist, financial adviser or emergency service. If you are in crisis or worried about your safety, contact your GP, call NHS 111, Samaritans on 116 123, or 999 in an emergency.',
+ 'Money features are for your own planning and tracking only. Gobbo doesn’t connect to your bank and can’t move or hold real money.']],
+['Coins, rewards and items',['Coins (doubloons), rewards, outfits, decorations and other in-app items are just for fun. They have no real-money value, can’t be bought, sold, exchanged or cashed out, and aren’t your property. There are no payments, loot boxes or in-app purchases.']],
+['Your content',['Everything you add to Gobbo stays yours. You give us permission to store it and show it back to you only so we can run the service. We don’t claim ownership of it and we don’t use it for anything else.']],
+['Fair use',['Please don’t misuse Gobbo: for example, don’t try to access other people’s accounts or data, break or overload the service, copy or reverse-engineer it, or use it for anything illegal. We may suspend or close accounts that do this, and we’ll tell you why unless the law stops us.']],
+['Our content',['The Gobbo name, logo, characters, illustrations and app design belong to us. You may use them only as part of using Gobbo.']],
+['Availability and changes',['We work hard to keep Gobbo running and your data safe, but we can’t promise it will always be available or free of errors. We recommend downloading a copy of your data from time to time (Settings → Privacy & your data). We may change or improve features, and if we ever need to close Gobbo we will give you at least 30 days’ notice so you can download your data.']],
+['Our responsibility to you',['Nothing in these terms limits your legal rights as a consumer, or our responsibility for death or personal injury caused by our negligence, or for fraud. Gobbo is provided free for personal, non-commercial use, and as far as the law allows we aren’t responsible for indirect losses or for decisions you make based on what you track in Gobbo.']],
+['Ending your account',['You can stop using Gobbo and delete your account at any time in Settings → Privacy & your data. This deletes your data permanently.']],
+['Changes to these terms',['If we make important changes, we will tell you in the app before they take effect. If you don’t agree, you can delete your account.']],
+['Law and contact',['These terms are governed by the law of England and Wales. If you live elsewhere in the UK you can also bring claims in your local courts. Questions or problems? Email '+GOBBO_MAIL+' and we’ll do our best to sort it out. Last updated: '+GOBBO_UPDATED+'.']]]},
+cookies:{t:'Cookies & storage',s:[
+['The short version',['Gobbo doesn’t use advertising, analytics or tracking cookies, so there’s nothing for you to accept or reject. We only store what’s strictly necessary for the app to work, which the law allows without asking.']],
+['What we store on your device',['Your Gobbo data (browser local storage): your things and settings, so the app works offline and loads quickly.',
+ 'Your sign-in (local storage, or session storage if you untick “Keep me signed in”): a secure token that keeps you logged in. Deleted when you log out.',
+ 'Small preferences: for example whether you chose “just use this device”, whether to keep you signed in, and the date of your last automatic backup.']],
+['Third parties',['We don’t let any third party place cookies through Gobbo. If you print or save an Almanac as a PDF, your browser fetches fonts from Google Fonts, which may see your IP address but doesn’t set cookies for this.']],
+['Managing storage',['Logging out removes your sign-in and your Gobbo data from that device (it stays safe in your account). You can also clear Gobbo’s storage in your browser settings, but if you don’t have an account this will permanently delete your things. Last updated: '+GOBBO_UPDATED+'.']]]},
+contact:{t:'Contact & complaints',s:[
+['Get in touch',['Questions, ideas, problems or data requests: email '+GOBBO_MAIL+'. A real person will reply, usually within a few days and always within one month for data requests.']],
+['Complaints',['Put “Complaint” in the subject line. We will acknowledge it within 30 days and tell you what we’re doing about it. If you’re unhappy with how we handle your personal information, you can also contact the ICO at ico.org.uk/make-a-complaint or 0303 123 1113.']],
+['Who runs Gobbo',['GOBBO is a small independent app made in the UK.']]]}};
+
 /* ===== Stage 12: real accounts (Supabase). Only active on Gobbo's own web address. ===== */
 (function(){
 var SB_URL='https://ivxvogbhsuughxptrkhf.supabase.co',SB_KEY='sb_publishable_VGiLvgtR1a2_7X8EL5zr4Q_nBCbyDta';
@@ -8409,7 +8520,9 @@ async function pull(){var r=await sb.from('gobbo_state').select('data,version').
  if(r.error){setStatus('⚠️ Couldn’t reach your account. Working on this device.');return}
  var mine=localStorage.getItem(OWNER)===user.id;ready=true;
  if(!r.data){localStorage.setItem(OWNER,user.id);await push();await backup('first-sign-in',packState());return}
- if(!mine){localStorage.setItem(OWNER,user.id);if(S.welcome>=6)await backup('device-data-before-sign-in',packState());applyRemote(r.data.data);return}
+ if(!mine){localStorage.setItem(OWNER,user.id);var rd=r.data.data||{};
+  if(!(rd.welcome>=6)&&S.welcome>=6){await backup('replaced-empty-account',rd);lastPushed='';await push();return}
+  if(S.welcome>=6)await backup('device-data-before-sign-in',packState());applyRemote(r.data.data);return}
  if((r.data.version||0)>stamp()){await backup('before-sync-from-cloud',packState());applyRemote(r.data.data)}
  else if((r.data.version||0)<stamp())await push();
  else lastPushed=JSON.stringify(r.data.data)}
@@ -8536,12 +8649,7 @@ function introPanel(){
   feat('coins','Rewards that feel like a game','Earn coins for getting things done, dress up your companion and decorate their home.','c5'),
   feat('thought','Notes & brain dumps','Catch stray thoughts before they wander off.','c6')]);
  function info(t){var d=h('div',{class:'sbinfo',role:'dialog','aria-modal':'true','aria-label':t[0]});var box=h('div',{class:'sbinfob'},[h('b',{class:'sbinfot',text:t[0]}),h('p',{text:t[1]}),h('button',{type:'button',class:'btn sm',onclick:function(){d.remove()}},['Close'])]);d.appendChild(box);d.addEventListener('click',function(e){if(e.target===d)d.remove()});d.addEventListener('keydown',function(e){if(e.key==='Escape')d.remove()});document.body.appendChild(d);box.querySelector('button').focus()}
- var INFO={
-  privacy:['Privacy','Your full privacy notice is on its way. In short: if you make an account, we keep your email address and your Gobbo things so they can follow you between devices. They are stored securely with our database provider (Supabase, in London) and only you can see them. We never sell your data or show you ads. You can ask us to delete your account and everything in it at any time.'],
-  terms:['Terms','Full terms of use are on their way. Gobbo is a personal organising tool, not medical, financial or legal advice. Doubloons are pretend coins with no real-money value.'],
-  cookies:['Cookies','Gobbo only uses essential storage on your device: to remember your things and, if you sign in, to keep you signed in. No tracking or advertising cookies, so there is nothing to accept.'],
-  contact:['Contact','Questions or ideas? Email hello@gobbo.uk and a friendly human will get back to you.']};
- var foot=h('footer',{class:'sbfoot'},[h('span',{text:'© '+new Date().getFullYear()+' Gobbo'})].concat(['privacy','terms','cookies','contact'].map(function(k){return h('button',{type:'button',class:'sbflink',onclick:function(){info(INFO[k])}},[INFO[k][0]])})));
+ var foot=h('footer',{class:'sbfoot'},[h('span',{text:'© '+new Date().getFullYear()+' Gobbo'})].concat(['privacy','terms','cookies','contact'].map(function(k){return h('button',{type:'button',class:'sbflink',onclick:function(){docView(k)}},[{privacy:'Privacy',terms:'Terms',cookies:'Cookies',contact:'Contact'}[k]])})));
  var wrap=h('section',{class:'sbintro','aria-label':'What Gobbo is'},[bg,h('div',{class:'sbtop'},[h('div',{class:'sbtoprow'},[h('img',{class:'sbg',src:G_IMG,alt:''}),logo]),h('p',{class:'sbhero',role:'heading','aria-level':'2',text:'Less chaos, more questing.'})]),left,right,crew,hill]);
  wrap._foot=foot;
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -8568,6 +8676,8 @@ function openAuth(mode){closeAuth();mode=mode||'in';document.documentElement.cla
   var pw=(m==='in'||m==='up'||m==='new')?field(m==='in'?'Password':'New password','password',m==='in'?'current-password':'new-password',m==='in'?'':'At least 8 characters'):null;
   if(em)f.appendChild(em);if(pw)f.appendChild(pw);
   var go=h('button',{type:'submit',class:'btn pri sbgo'},[m==='up'?'Create account':m==='reset'?'Send reset link':m==='new'?'Save new password':'Sign in']);
+  var agree=null;if(m==='up'){agree=h('input',{type:'checkbox',id:'sbagree'});var dl=function(k,t){return h('button',{type:'button',class:'sbtxtlink',onclick:function(e){e.preventDefault();docView(k)}},[t])};
+   f.appendChild(h('label',{class:'sbkeep sbagree',for:'sbagree'},[agree,h('span',{},['I’m '+GOBBO_MINAGE+' or over, I agree to the ',dl('terms','Terms'),', and I’m happy for Gobbo to store what I add, including anything about my health or wellbeing (see the ',dl('privacy','Privacy policy'),').'])]))}
   var keep=null;if(m==='in'||m==='up'){keep=h('input',{type:'checkbox',id:'sbkeep'});keep.checked=keepOn();f.appendChild(h('label',{class:'sbkeep',for:'sbkeep'},[keep,h('span',{text:'Keep me signed in on this device'})]))}
   f.appendChild(go);f.appendChild(msg);
   function say(t,bad){msg.textContent=t;msg.classList.toggle('bad',!!bad)}
@@ -8575,6 +8685,8 @@ function openAuth(mode){closeAuth();mode=mode||'in';document.documentElement.cla
    if(em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){say('That email doesn’t look quite right.',1);em.inp.focus();return}
    if(pw&&m!=='in'&&pass.length<8){say('Passwords need at least 8 characters.',1);pw.inp.focus();return}
    if(pw&&m==='in'&&!pass){say('Pop your password in.',1);pw.inp.focus();return}
+   if(agree&&!agree.checked){say('Please tick the box to say you’re happy with the terms and privacy policy.',1);agree.focus();return}
+   if(agree){S.consent={terms:GOBBO_UPDATED,privacy:GOBBO_UPDATED,age:GOBBO_MINAGE,health:true,at:new Date().toISOString()};try{save()}catch(e){}}
    if(keep){if(keep.checked)localStorage.removeItem(KEEP);else localStorage.setItem(KEEP,'0')}
    go.disabled=true;say('One moment…');var back=location.origin+location.pathname,r;
    try{
@@ -8600,6 +8712,7 @@ function openAuth(mode){closeAuth();mode=mode||'in';document.documentElement.cla
   card.appendChild(links);
   if(m!=='new')card.appendChild(h('button',{type:'button',class:'sbskip',onclick:function(){localStorage.setItem(LOCAL_ONLY,'1');closeAuth()}},['Not now, just use this device']));
   card.appendChild(h('p',{class:'sbfine',text:'An account keeps your things safe and the same on every device.'}));
+  card.appendChild(h('p',{class:'sbfine sblegal'},['privacy','terms','cookies','contact'].map(function(k){return h('button',{type:'button',class:'sbtxtlink',onclick:function(){docView(k)}},[LEGAL[k].t])})));
   setTimeout(function(){var i=card.querySelector('input');if(i&&!matchMedia('(pointer:coarse)').matches)i.focus()},60);
  }
  draw(mode);
@@ -8635,6 +8748,32 @@ acctBox=function(){var b=h('div',{class:'box acb'},[h('h2',{text:'👤 Account',
  else{b.appendChild(h('p',{class:'acmute',text:'You’re using Gobbo on this device only. Make a free account to keep everything safe and on all your devices.'}));
   b.appendChild(h('div',{class:'q'},[h('button',{type:'button',class:'btn pri sm',onclick:function(){openAuth('up')}},['Create account']),h('button',{type:'button',class:'btn sm',onclick:function(){openAuth('in')}},['Log in'])]))}
  return b};
+
+/* ---------- policies, download and delete ---------- */
+function docView(k){var D=LEGAL[k];if(!D)return;var d=h('div',{class:'sbinfo sbdocw',role:'dialog','aria-modal':'true','aria-label':D.t});
+ var tabs=h('div',{class:'sbdoctabs'},['privacy','terms','cookies','contact'].map(function(x){return h('button',{type:'button',class:'sbdoctab'+(x===k?' on':''),'aria-pressed':String(x===k),onclick:function(){d.remove();docView(x)}},[LEGAL[x].t])}));
+ var body=h('div',{class:'sbdocbody'},[h('h2',{text:D.t})]);D.s.forEach(function(sec){body.appendChild(h('h3',{text:sec[0]}));sec[1].forEach(function(p){body.appendChild(h('p',{text:p}))})});
+ var close=h('button',{type:'button',class:'btn sm sbdocx','aria-label':'Close'},['Close']);close.onclick=function(){d.remove()};
+ var box=h('div',{class:'sbinfob sbdoc'},[h('div',{class:'sbdochead'},[tabs,close]),body]);d.appendChild(box);
+ d.addEventListener('click',function(e){if(e.target===d)d.remove()});d.addEventListener('keydown',function(e){if(e.key==='Escape')d.remove()});document.body.appendChild(d);close.focus()}
+window.gobboDoc=docView;
+function downloadData(){try{var data=packState();data._exported=new Date().toISOString();data._account=user?user.email:null;var b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='gobbo-data-'+ymd(t0())+'.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},1000);setStatus('📦 Your data is downloading')}catch(e){setStatus('⚠️ Couldn’t download your data')}}
+async function deleteAll(){if(user){var r=await sb.rpc('delete_my_account');if(r.error)return false;try{await sb.auth.signOut()}catch(e){}signedOut()}
+ try{localStorage.removeItem(KEY);localStorage.removeItem(OWNER);localStorage.removeItem(LOCAL_ONLY);localStorage.removeItem(BK_DAY);localStorage.removeItem(KEEP)}catch(e){}return true}
+function legalHub(){drawer('🔒 Privacy & your data',function(d,done){
+ d.appendChild(h('p',{class:'empty',text:'Gobbo never sells your data, shows adverts or tracks you. Only you can see what you add.'}));
+ var docs=h('div',{class:'q',style:'flex-wrap:wrap'});['privacy','terms','cookies','contact'].forEach(function(k){docs.appendChild(h('button',{type:'button',class:'btn sm',onclick:function(){docView(k)}},[LEGAL[k].t]))});d.appendChild(docs);
+ d.appendChild(h('h3',{text:'📦 Download my data'}));d.appendChild(h('p',{class:'empty',text:'Get a copy of everything you’ve added to Gobbo, as a file you can keep.'}));
+ d.appendChild(h('div',{class:'q'},[h('button',{type:'button',class:'btn sm',onclick:downloadData},['Download my data'])]));
+ d.appendChild(h('h3',{text:user?'🗑️ Delete my account':'🗑️ Delete my Gobbo from this device'}));
+ var zone=h('div');d.appendChild(zone);
+ function step1(){zone.textContent='';zone.appendChild(h('p',{class:'empty',text:user?'This permanently deletes your account, everything in it and all its backups. It can’t be undone. You might like to download your data first.':'This permanently deletes everything Gobbo has saved on this device. It can’t be undone.'}));
+  zone.appendChild(h('div',{class:'q'},[h('button',{type:'button',class:'btn sm sbdanger',onclick:step2},[user?'Delete my account':'Delete everything'])]))}
+ function step2(){zone.textContent='';zone.appendChild(h('p',{},[h('b',{text:'Are you sure? '}),h('span',{text:'Everything will be gone for good.'})]));var msg=h('p',{class:'empty',role:'status'});
+  var yes=h('button',{type:'button',class:'btn sm sbdanger',onclick:async function(){yes.disabled=true;msg.textContent='Deleting…';var ok=false;try{ok=await deleteAll()}catch(e){}if(!ok){yes.disabled=false;msg.textContent='Something went wrong and nothing was deleted. Please check your internet and try again, or email '+GOBBO_MAIL+'.';return}location.reload()}},['Yes, delete everything']);
+  zone.appendChild(h('div',{class:'q'},[h('button',{type:'button',class:'btn sm',onclick:step1},['No, keep it']),yes]));zone.appendChild(msg)}
+ step1()})}
+window.gobboLegal=legalHub;
 /* ---------- start ---------- */
 sb.auth.onAuthStateChange(function(ev,session){
  if(ev==='PASSWORD_RECOVERY'){setTimeout(function(){openAuth('new')},50);return}
