@@ -2234,6 +2234,17 @@ html.calm .sbcard,body.calm .sbcard{animation:none}
 .sbkeep{display:flex;align-items:center;gap:8px;font-size:.9em;cursor:pointer;min-height:32px;margin:-2px 0 2px}
 .sbkeep input{width:20px;height:20px;accent-color:#371717;margin:0;flex:none}
 
+/* sign-in screen always readable: light card with dark ink, whatever the device's mode */
+.sbauth{color-scheme:light}
+.sbauth .sbcard,.sbinfob{background:#FFFCF5!important;color:#371717!important}
+.sbauth .sbcard :is(h1,h2,p,label,span,b,small,.sbttl,.sbslog,.sbfine,.sbmsg,.sblink,.sbskip,.sbeye),.sbinfob :is(h1,h2,h3,p,span,b,a,button){color:#371717!important}
+.sbauth .sbcard .sbmsg.bad{color:#B3261E!important}
+.sbauth .sbin,.sbauth .sbcard input:not([type=checkbox]){background:#fff!important;color:#371717!important;border-color:#371717!important}
+.sbauth .sbin::placeholder{color:#7A6A6A!important;opacity:1}
+.sbauth .sbgo{background:#C5F400!important;color:#371717!important;border-color:#371717!important}
+@media (max-width:900px){.sbauth{background:#F6EFFF!important}}
+.stools .sblogout,.stools .sblogout *{color:#371717!important}
+
 </style>
 </head>
 <body>
