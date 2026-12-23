@@ -8579,7 +8579,11 @@ function openAuth(mode){closeAuth();mode=mode||'in';document.documentElement.cla
    go.disabled=true;say('One moment…');var back=location.origin+location.pathname,r;
    try{
     if(m==='in')r=await sb.auth.signInWithPassword({email:email,password:pass});
-    else if(m==='up')r=await sb.auth.signUp({email:email,password:pass,options:{emailRedirectTo:back}});
+    else if(m==='up'){r=await sb.auth.signUp({email:email,password:pass,options:{emailRedirectTo:back}});
+     if(!r.error&&r.data&&r.data.user&&Array.isArray(r.data.user.identities)&&r.data.user.identities.length===0){
+      var r2=await sb.auth.signInWithPassword({email:email,password:pass});
+      if(r2.error){go.disabled=false;say('You already have an account with that email. Tap “I already have an account” to sign in, or reset your password.',1);return}
+      r=r2;m='in'}}
     else if(m==='reset')r=await sb.auth.resetPasswordForEmail(email,{redirectTo:back});
     else r=await sb.auth.updateUser({password:pass});
    }catch(err){r={error:err}}
