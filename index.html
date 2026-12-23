@@ -2229,6 +2229,8 @@ html.calm .sbcard,body.calm .sbcard{animation:none}
 @media (min-width:901px) and (max-height:720px){.sbcol{font-size:.88em;gap:6px!important}.sbcol>*{padding-top:7px!important;padding-bottom:7px!important}}
 @media (min-width:901px) and (max-height:680px){.sbcol{font-size:.82em}}
 
+.stools .sblogout{grid-column:1/-1;background:#FFF3DC;border:2px solid #371717;font-weight:700}
+
 </style>
 </head>
 <body>
@@ -6554,7 +6556,7 @@ var openProf=openProfile;side.appendChild(nl('Calendar','📅',S.cur==='calendar
 side.appendChild(nl('Profile',S.avatar||'😎',S.cur==='profile',openProf));side.appendChild(nl('Almanac','📖',false,function(){closeNav&&closeNav();var L=document.getElementById('layer2');if(L)L.textContent='';almanac()}));
 navGroups(side,nl);
 if(syncMsg&&syncMsg!=='saving'&&/n.t|fail|error|offline|couldn/i.test(syncMsg))side.appendChild(h('div',{class:'sl syncmsg',text:syncMsg}));
-var tbn=function(e,l,fn){return h('button',{type:'button',class:'stb',title:l,onclick:function(){closeNav();fn()}},[h('span',{text:e,'aria-hidden':'true'}),l])},stools=h('div',{class:'stools',role:'group','aria-label':'Tools'},[tbn('💭','Jot',capture),tbn('💡','Library',library),tbn('🧭','Stuck?',stuck),tbn('🎯','Focus',focus),tbn('⚙️','Settings',settings),tbn('❓','Help',helpGuide)]);
+var tbn=function(e,l,fn){return h('button',{type:'button',class:'stb',title:l,onclick:function(){closeNav();fn()}},[h('span',{text:e,'aria-hidden':'true'}),l])},stools=h('div',{class:'stools',role:'group','aria-label':'Tools'},[tbn('💭','Jot',capture),tbn('💡','Library',library),tbn('🧭','Stuck?',stuck),tbn('🎯','Focus',focus),tbn('⚙️','Settings',settings),tbn('❓','Help',helpGuide)].concat(window.gobboUser&&window.gobboUser()?[h('button',{type:'button',class:'stb sblogout',title:'Log out',onclick:function(){closeNav();window.gobboLogOut()}},[h('span',{text:'🚪','aria-hidden':'true'}),'Log out'])]:[]));
 mid.appendChild(mbar(false));
 mid.appendChild(h('div',{class:'topbar'},[search(),(S.rewardsOff?null:h('button',{class:'coinchip','aria-label':coins().bal+' goblin doubloons. Open the Goblin Treasury',onclick:function(){openS('treasury')}},['🪙 '+coins().bal])),ibtn('u','Your profile',openProf),ibtn('b','Coming up',function(){goto('.cu')}),ibtn('g','Settings',settings)]));
 mid.appendChild(h('div',{class:'hello'},[goblin('',null,mascotMood(),84),h('div',{style:'flex:1;min-width:200px'},[h('h1',{text:gr+(S.name?', '+S.name:'')}),h('p',{text:(n?n+' task'+(n>1?'s':'')+' on your list. ':'Your list is clear. ')+(function(){var e=collectItems(7).filter(function(x){return x.k>=0&&!isTaskCat(x)}).length;return e?e+' event'+(e>1?'s':'')+' in the next 7 days.':'No events this week.'})()})]),h('div',{class:'q'},[sp('today')?h('button',{class:'btn pri',onclick:function(){addDialog(sp('today'),null)}},['+ Add Task']):null,h('button',{class:'btn pop',onclick:stuck},['I’m Stuck']),h('button',{class:'btn pop',onclick:focus},['Focus On One Thing'])])]));
@@ -8370,30 +8372,33 @@ var host=location.hostname||'';
 var ON=(location.protocol==='https:'&&!/claude|anthropic|usercontent/i.test(host))||/[?&]sb=1\b/.test(location.search);
 if(!ON||!window.supabase||!window.supabase.createClient)return;
 var sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'gobbo-auth'}});
-var user=null,pushT=null,lastPushed='',chan=null,pending=null,LOCAL_ONLY='gobbo-local-only',BK_DAY='gobbo-backup-day';
+var user=null,pushT=null,lastPushed='',chan=null,pending=null,LOCAL_ONLY='gobbo-local-only',BK_DAY='gobbo-backup-day',OWNER='gobbo-owner',ready=false,welWait=!localStorage.getItem('gobbo-local-only');
+window.gobboUser=function(){return user};
 window.__sb=sb;
 function stamp(){return S.ts||0}
 function packState(){var c=JSON.parse(JSON.stringify(S));delete c.cur;delete c.navOpen;return c}
 function applyRemote(d){try{var keepCur=S.cur;S=d;S.cur=keepCur;try{migrate2()}catch(e){}if(!PAL[S.palette]){S.palette='sorbet';S.accent=PAL.sorbet.accent}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}lastPushed=JSON.stringify(packState());theme();render();try{spot()}catch(e){}setStatus('☁️ Up to date')}catch(e){setStatus('⚠️ Couldn’t load your account')}}
 async function backup(reason,data){try{await sb.from('gobbo_backups').insert({user_id:user.id,data:data,reason:reason});var r=await sb.from('gobbo_backups').select('id').eq('user_id',user.id).order('created_at',{ascending:false}).range(30,200);if(r.data&&r.data.length)await sb.from('gobbo_backups').delete().in('id',r.data.map(function(x){return x.id}))}catch(e){}}
-async function push(){if(!user)return;var data=packState(),j=JSON.stringify(data);if(j===lastPushed)return;setStatus('saving');
+async function push(){if(!user||!ready)return !user;var data=packState(),j=JSON.stringify(data);if(j===lastPushed)return true;setStatus('saving');
  var r=await sb.from('gobbo_state').upsert({user_id:user.id,data:data,version:stamp(),updated_at:new Date().toISOString()});
- if(r.error){setStatus('⚠️ Saved on this device. Will retry.');clearTimeout(pushT);pushT=setTimeout(push,15000);return}
+ if(r.error){setStatus('⚠️ Saved on this device. Will retry.');clearTimeout(pushT);pushT=setTimeout(push,15000);return false}
  lastPushed=j;setStatus('☁️ Saved to your account');
- var day=ymd(t0());if(localStorage.getItem(BK_DAY)!==user.id+day){localStorage.setItem(BK_DAY,user.id+day);backup('daily',data)}}
+ var day=ymd(t0());if(localStorage.getItem(BK_DAY)!==user.id+day){localStorage.setItem(BK_DAY,user.id+day);backup('daily',data)}return true}
 var oCS=cloudSave;cloudSave=function(){if(!user)return oCS.apply(this,arguments);clearTimeout(pushT);pushT=setTimeout(push,1200)};
 function typing(){var a=document.activeElement;return a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'||a.isContentEditable)}
 function maybeApply(row){if(!row||!row.data)return;if((row.version||0)<=stamp())return;if(typing()||document.querySelector('#layer2 .drawer,#layer2 .gp')){pending=row;return}pending=null;applyRemote(row.data)}
 document.addEventListener('focusout',function(){if(pending)setTimeout(function(){if(pending&&!typing())maybeApply(pending)},400)});
 async function pull(){var r=await sb.from('gobbo_state').select('data,version').eq('user_id',user.id).maybeSingle();
  if(r.error){setStatus('⚠️ Couldn’t reach your account. Working on this device.');return}
- if(!r.data){await push();await backup('first-sign-in',packState());return}
+ var mine=localStorage.getItem(OWNER)===user.id;ready=true;
+ if(!r.data){localStorage.setItem(OWNER,user.id);await push();await backup('first-sign-in',packState());return}
+ if(!mine){localStorage.setItem(OWNER,user.id);if(S.welcome>=6)await backup('device-data-before-sign-in',packState());applyRemote(r.data.data);return}
  if((r.data.version||0)>stamp()){await backup('before-sync-from-cloud',packState());applyRemote(r.data.data)}
  else if((r.data.version||0)<stamp())await push();
  else lastPushed=JSON.stringify(r.data.data)}
 function listen(){if(chan)sb.removeChannel(chan);chan=sb.channel('gobbo-'+user.id).on('postgres_changes',{event:'*',schema:'public',table:'gobbo_state',filter:'user_id=eq.'+user.id},function(p){maybeApply(p.new)}).subscribe()}
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&user)pull().catch(function(){})});
-async function signedIn(u){user=u;closeAuth();try{await pull()}catch(e){}listen();render()}
+async function signedIn(u){user=u;ready=false;welWait=true;closeAuth(true);try{await pull()}catch(e){}ready=true;listen();render();welGo()}
 function signedOut(){user=null;if(chan){sb.removeChannel(chan);chan=null}}
 
 
@@ -8528,7 +8533,7 @@ function introPanel(){
  return wrap}
 /* ---------- welcome / sign-in screen ---------- */
 var ov=null;
-function closeAuth(){if(ov){ov.remove();ov=null}document.documentElement.classList.remove('sbopen')}
+function closeAuth(fromSignIn){if(ov){ov.remove();ov=null}document.documentElement.classList.remove('sbopen');if(!fromSignIn&&!user&&welWait)welGo()}
 function field(lbl,type,ac,ph){var id='sbf'+Math.random().toString(36).slice(2,7);var inp=h('input',{id:id,class:'f sbin',type:type,autocomplete:ac,placeholder:ph||'',required:'required'});var wrap=h('div',{class:'sbfield'},[h('label',{for:id,text:lbl}),type==='password'?h('div',{class:'sbpw'},[inp,h('button',{type:'button',class:'sbeye','aria-label':'Show password','aria-pressed':'false',onclick:function(e){var b=e.currentTarget,on=inp.type==='password';inp.type=on?'text':'password';b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Hide password':'Show password');b.textContent=on?'Hide':'Show'}},['Show'])]):inp]);wrap.inp=inp;return wrap}
 function openAuth(mode){closeAuth();mode=mode||'in';document.documentElement.classList.add('sbopen');
  ov=h('div',{class:'sbauth',role:'dialog','aria-modal':'true','aria-labelledby':'sbttl'});
@@ -8578,6 +8583,12 @@ function openAuth(mode){closeAuth();mode=mode||'in';document.documentElement.cla
 }
 window.gobboSignIn=openAuth;
 
+
+/* onboarding waits until we know whose data this is */
+var _welStart=welStart;
+function authUp(){return !!document.querySelector('.sbauth')}
+welStart=function(){if(authUp()||welWait){welWait=true;return}return _welStart.apply(this,arguments)};
+function welGo(){welWait=false;if(!(S.welcome>=6)&&!authUp())setTimeout(function(){if(!(S.welcome>=6)&&!authUp())_welStart()},300)}
 /* ---------- account sheet (replaces the old preview) ---------- */
 acctHub=function(){drawer('🧌 Your account',function(d,done,re){
  if(user){d.appendChild(h('p',{class:'sbacct'},[h('span',{text:'Signed in as '}),h('b',{text:user.email||''})]));
@@ -8589,7 +8600,11 @@ acctHub=function(){drawer('🧌 Your account',function(d,done,re){
 })};
 
 
-async function logOut(){try{await push()}catch(e){}try{await sb.auth.signOut()}catch(e){}signedOut();localStorage.removeItem(LOCAL_ONLY);try{render()}catch(e){}openAuth('in')}
+async function logOut(force){clearTimeout(pushT);var ok=false;try{ok=await push()}catch(e){}
+ if(!ok&&!force){drawer('🚪 Log out',function(d,done){d.appendChild(h('p',{text:'We couldn’t save your latest changes to your account just now, so logging out would lose them. Check your internet and try again.'}));d.appendChild(h('div',{class:'q'},[h('button',{type:'button',class:'btn pri sm',onclick:function(){done();logOut()}},['Try again']),h('button',{type:'button',class:'btn sm',onclick:function(){done();logOut(true)}},['Log out anyway'])]))});return}
+ try{await sb.auth.signOut()}catch(e){}signedOut();
+ try{localStorage.removeItem(KEY);localStorage.removeItem(OWNER);localStorage.removeItem(LOCAL_ONLY);localStorage.removeItem(BK_DAY)}catch(e){}
+ location.reload()}
 window.gobboLogOut=logOut;
 acctBox=function(){var b=h('div',{class:'box acb'},[h('h2',{text:'👤 Account',style:'margin:0 0 6px'})]);
  if(user){b.appendChild(h('p',{class:'acmute'},[h('span',{text:'Logged in as '}),h('b',{text:user.email||''})]));
