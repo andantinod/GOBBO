@@ -2371,6 +2371,46 @@ body.plain .page .bar .q>.btn.hbtn{border-color:currentColor!important}
 .sb14 .alys{margin-top:4px}
 @media (min-width:761px){#layer2 .gp.gp-i.alsheet,.alsheet{max-height:calc(100dvh - 40px)!important;height:min(calc(100dvh - 40px),940px)!important;width:min(1240px,calc(100vw - 48px))!important;max-width:none!important}}
 
+
+/* ===== pets, and room for a bigger Decorate shop ===== */
+.hmi-pet,.rmpet .hmi-pet{cursor:pointer;outline:none}
+.hmi-pet:focus-visible .hmpsh{opacity:1;fill:#C5F400;stroke:#371717;stroke-width:3px}
+.hmpzz{display:none}.zz .hmpzz{display:block}.zz .hmpeye{display:none}
+.hmpb,.hmpf{transform-origin:0 0}
+.hmpwing{transform-origin:24px -40px}
+.hmpsay{pointer-events:none}
+.hmpheart{opacity:0}
+.rmpet{position:absolute;left:25%;bottom:0;width:17%;z-index:12;pointer-events:none}.rmpet svg{display:block;width:100%;height:auto;overflow:visible}.rmpet .hmi-pet{pointer-events:auto}
+html:not(.calm):not(.fogx):not(.plain) .hmpb{animation:hmpidle 3.4s ease-in-out infinite}
+html:not(.calm):not(.fogx):not(.plain) .hmpfloat{animation:hmpfloat 3s ease-in-out infinite}
+html:not(.calm):not(.fogx):not(.plain) .hmpeye{animation:hmpblink 5.3s linear infinite;transform-box:fill-box;transform-origin:50% 50%}
+html:not(.calm):not(.fogx):not(.plain) .hmptail{animation:hmptail 2.6s ease-in-out infinite}
+html:not(.calm):not(.fogx):not(.plain) .hmpwing{animation:hmpwing 2.8s ease-in-out infinite}
+html:not(.calm):not(.fogx):not(.plain) .hmpb.hop{animation:hmphop .45s ease-out 2}
+html:not(.calm):not(.fogx):not(.plain) .hmpb.trot{animation:hmphop .42s ease-in-out infinite}
+html:not(.calm):not(.fogx):not(.plain) .hmpb.spin{animation:hmpwob .9s ease-in-out}
+html:not(.calm):not(.fogx):not(.plain) .hmpb.wag .hmptail,html:not(.calm):not(.fogx):not(.plain) .hmpb.hop .hmptail{animation-duration:.4s}
+html:not(.calm):not(.fogx):not(.plain) .hmpb.hop .hmpwing,html:not(.calm):not(.fogx):not(.plain) .hmpb.wag .hmpwing{animation-duration:.35s}
+html:not(.calm):not(.fogx):not(.plain) .hmpheart{animation:hmpheart 1.4s ease-out both}
+@keyframes hmpidle{50%{transform:scale(1.02,.975)}}
+@keyframes hmpfloat{50%{transform:translateY(-8px)}}
+@keyframes hmpblink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes hmptail{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(7deg)}}
+@keyframes hmpwing{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-12deg)}}
+@keyframes hmphop{0%,100%{transform:translateY(0) scale(1.05,.94)}50%{transform:translateY(-20px) scale(.97,1.04)}}
+@keyframes hmpwob{0%,100%{transform:none}20%{transform:scale(1.14,.84)}45%{transform:scale(.9,1.12) rotate(-6deg)}70%{transform:scale(1.07,.93) rotate(5deg)}}
+@keyframes hmpheart{0%{opacity:0;translate:0 10px}25%{opacity:1}100%{opacity:0;translate:0 -34px}}
+@media (prefers-reduced-motion:reduce){.hmpb,.hmpfloat,.hmpeye,.hmptail,.hmpwing,.hmpheart{animation:none!important}.hmpw{transition:none!important}}
+.hmchips{display:flex;gap:6px;overflow-x:auto;padding:2px;flex:none;scrollbar-width:none}.hmchips::-webkit-scrollbar{display:none}
+.hmchip{flex:none;border:2px solid #371717;border-radius:99px;background:#fff;color:#371717;font:600 .8rem var(--hf);padding:4px 12px;min-height:32px;cursor:pointer}
+.hmchip.on{background:#371717;color:#FFF6DF}
+.hmhide{display:none!important}
+.hmpnm{display:flex;align-items:center;gap:10px;flex:none;font:600 .85rem var(--hf);color:#371717}
+.hmpname{flex:1 1 120px;max-width:220px;border:2px solid #371717!important;border-radius:12px;background:#fff!important;color:#371717!important;font:600 1rem var(--hf);padding:5px 10px}
+.hmdx .hmsw{flex-wrap:wrap}
+.hmdx .hmsw .hmdot{width:19px;height:19px;flex:none}
+.qbsum .mkiact{display:flex;flex-wrap:wrap;gap:8px}
+.qnew{font-weight:600}
 /* Accounts: welcome and sign-in */
 html.sbopen,html.sbopen body{overflow:hidden}
 .sbauth{position:fixed;inset:0;z-index:2147483000;background:#F4EFFA;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));overflow-y:auto}
@@ -2527,46 +2567,6 @@ html.calm .sbcard,body.calm .sbcard{animation:none}
 @media (min-width:901px){.sbside .sbagree{font-size:.8em}.sbside .sbkeep{min-height:26px}.sbside .sblinks{gap:0 14px!important;flex-direction:row!important;flex-wrap:wrap;justify-content:center}}
 @media (min-width:901px) and (max-height:700px){.sbauth{--crest:calc(var(--H) * .36)}.sbside{top:calc(var(--crest) + var(--H) * .02)!important}.sbside .sbcard{zoom:.9}}
 
-
-/* ===== pets, and room for a bigger Decorate shop ===== */
-.hmi-pet,.rmpet .hmi-pet{cursor:pointer;outline:none}
-.hmi-pet:focus-visible .hmpsh{opacity:1;fill:#C5F400;stroke:#371717;stroke-width:3px}
-.hmpzz{display:none}.zz .hmpzz{display:block}.zz .hmpeye{display:none}
-.hmpb,.hmpf{transform-origin:0 0}
-.hmpwing{transform-origin:24px -40px}
-.hmpsay{pointer-events:none}
-.hmpheart{opacity:0}
-.rmpet{position:absolute;left:25%;bottom:0;width:17%;z-index:12;pointer-events:none}.rmpet svg{display:block;width:100%;height:auto;overflow:visible}.rmpet .hmi-pet{pointer-events:auto}
-html:not(.calm):not(.fogx):not(.plain) .hmpb{animation:hmpidle 3.4s ease-in-out infinite}
-html:not(.calm):not(.fogx):not(.plain) .hmpfloat{animation:hmpfloat 3s ease-in-out infinite}
-html:not(.calm):not(.fogx):not(.plain) .hmpeye{animation:hmpblink 5.3s linear infinite;transform-box:fill-box;transform-origin:50% 50%}
-html:not(.calm):not(.fogx):not(.plain) .hmptail{animation:hmptail 2.6s ease-in-out infinite}
-html:not(.calm):not(.fogx):not(.plain) .hmpwing{animation:hmpwing 2.8s ease-in-out infinite}
-html:not(.calm):not(.fogx):not(.plain) .hmpb.hop{animation:hmphop .45s ease-out 2}
-html:not(.calm):not(.fogx):not(.plain) .hmpb.trot{animation:hmphop .42s ease-in-out infinite}
-html:not(.calm):not(.fogx):not(.plain) .hmpb.spin{animation:hmpwob .9s ease-in-out}
-html:not(.calm):not(.fogx):not(.plain) .hmpb.wag .hmptail,html:not(.calm):not(.fogx):not(.plain) .hmpb.hop .hmptail{animation-duration:.4s}
-html:not(.calm):not(.fogx):not(.plain) .hmpb.hop .hmpwing,html:not(.calm):not(.fogx):not(.plain) .hmpb.wag .hmpwing{animation-duration:.35s}
-html:not(.calm):not(.fogx):not(.plain) .hmpheart{animation:hmpheart 1.4s ease-out both}
-@keyframes hmpidle{50%{transform:scale(1.02,.975)}}
-@keyframes hmpfloat{50%{transform:translateY(-8px)}}
-@keyframes hmpblink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
-@keyframes hmptail{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(7deg)}}
-@keyframes hmpwing{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-12deg)}}
-@keyframes hmphop{0%,100%{transform:translateY(0) scale(1.05,.94)}50%{transform:translateY(-20px) scale(.97,1.04)}}
-@keyframes hmpwob{0%,100%{transform:none}20%{transform:scale(1.14,.84)}45%{transform:scale(.9,1.12) rotate(-6deg)}70%{transform:scale(1.07,.93) rotate(5deg)}}
-@keyframes hmpheart{0%{opacity:0;translate:0 10px}25%{opacity:1}100%{opacity:0;translate:0 -34px}}
-@media (prefers-reduced-motion:reduce){.hmpb,.hmpfloat,.hmpeye,.hmptail,.hmpwing,.hmpheart{animation:none!important}.hmpw{transition:none!important}}
-.hmchips{display:flex;gap:6px;overflow-x:auto;padding:2px;flex:none;scrollbar-width:none}.hmchips::-webkit-scrollbar{display:none}
-.hmchip{flex:none;border:2px solid #371717;border-radius:99px;background:#fff;color:#371717;font:600 .8rem var(--hf);padding:4px 12px;min-height:32px;cursor:pointer}
-.hmchip.on{background:#371717;color:#FFF6DF}
-.hmhide{display:none!important}
-.hmpnm{display:flex;align-items:center;gap:10px;flex:none;font:600 .85rem var(--hf);color:#371717}
-.hmpname{flex:1 1 120px;max-width:220px;border:2px solid #371717!important;border-radius:12px;background:#fff!important;color:#371717!important;font:600 1rem var(--hf);padding:5px 10px}
-.hmdx .hmsw{flex-wrap:wrap}
-.hmdx .hmsw .hmdot{width:19px;height:19px;flex:none}
-.qbsum .mkiact{display:flex;flex-wrap:wrap;gap:8px}
-.qnew{font-weight:600}
 </style>
 </head>
 <body>
@@ -8314,12 +8314,17 @@ var hmTab='themes';
 function hmDecorate(){var H=hmS(),k='gobbo';try{k=chKey()}catch(e){}var box=h('div',{class:'wbox hmdx'});H.prev=null;H.prevTheme=null;
  sheetL('🛋️ Decorate '+chOf().n+'’s home',[box],'wsheet wdxs nofit dcsheet hmsheet');
  function th(){return H.prevTheme||hmTheme()}
+ /* every piece has its own colour: the one it was last kept in, or the home's usual one */
+ function kept(s){var p=H.prev;H.prev=null;try{return hmRoomCfg(th())[s]}finally{H.prev=p}}
+ function ownCol(s,d){var k0=kept(s),c=(H.cols||{})[s+':'+d];return k0.d===d?k0.c:c!=null?c:(HM.DEF[th()]||HM.DEF.burrow)[s][1]}
+ function tryOn(s,d,c){var k0=kept(s),D=draft();if(k0.d===d&&+k0.c===+c)delete D[s];else D[s]={d:d,c:c};draw()}
+ function trying(){var L=[],t=th(),D=(H.prev&&H.prev[t])||{};Object.keys(D).forEach(function(s){L.push(D[s].d==='none'?hmDesign(s,'none')[1]:hmDesign(s,D[s].d)[1]+' in '+HM.PALN[(+D[s].c||0)%HM.PALN.length])});return L.length===1&&!H.prevTheme?'Trying '+L[0]+'':L.length>1?'Trying '+L.length+' changes':'Previewing your changes'}
  function draft(){H.prev=H.prev||{};var t=th();H.prev[t]=H.prev[t]||{};return H.prev[t]}
  function unowned(){var t=th();if(t==='classic')return [];var cfg=hmRoomCfg(t),L=[];Object.keys(HM.SLOTS).forEach(function(s){if(!hmOwn(s,cfg[s].d))L.push([s,cfg[s].d,hmDesign(s,cfg[s].d)])});return L}
  function changed(){return !!H.prevTheme||!!(H.prev&&Object.keys(H.prev).some(function(t){return Object.keys(H.prev[t]).length}))}
  function keep(){var un=unowned(),cost=un.reduce(function(a,x){return a+x[2][2]},0),C=coins();if(!S.rewardsOff&&C.bal<cost)return;
   if(!S.rewardsOff&&cost){C.bal-=cost;un.forEach(function(x){H.own[x[0]+':'+x[1]]=1;C.log.unshift({d:ymd(t0()),n:-x[2][2],w:'Decor: '+x[2][1]})});C.log=C.log.slice(0,30)}
-  if(H.prevTheme)H.by[k]=H.prevTheme;if(H.prev)Object.keys(H.prev).forEach(function(tt){H.rooms[tt]=H.rooms[tt]||{};Object.keys(H.prev[tt]).forEach(function(s){H.rooms[tt][s]=H.prev[tt][s]})});H.prev=null;H.prevTheme=null;save();render();draw()}
+  if(H.prevTheme)H.by[k]=H.prevTheme;if(H.prev)Object.keys(H.prev).forEach(function(tt){H.rooms[tt]=H.rooms[tt]||{};H.cols=H.cols||{};Object.keys(H.prev[tt]).forEach(function(s){var was=H.rooms[tt][s],now=H.prev[tt][s];if(was)H.cols[s+':'+was.d]=was.c;H.cols[s+':'+now.d]=now.c;H.rooms[tt][s]=now})});H.prev=null;H.prevTheme=null;save();render();draw()}
  function draw(){box.textContent='';var t=th(),cfg=t==='classic'?null:hmRoomCfg(t),C=coins(),un=unowned(),cost=un.reduce(function(a,x){return a+x[2][2]},0);
   var pv=h('div',{class:'hmprev'});if(t==='classic'){pv.appendChild(h('div',{class:'hmclassic'},[h('p',{text:'The Classic Bedroom keeps everything you set up before. Its walls, curtains and furniture have their own decorator.'}),h('button',{type:'button',class:'btn sm pbtn',onclick:function(){if(changed())keep();pfDecorate()}},['Open the classic decorator'])]))}else pv.innerHTML=hmSvg(t,cfg,{mini:1});box.appendChild(pv);
   var tabs=h('div',{class:'hmtabs',role:'tablist'});HM.TABS.forEach(function(x){tabs.appendChild(h('button',{type:'button',role:'tab','aria-selected':String(hmTab===x[0]),class:'hmtab'+(hmTab===x[0]?' on':''),onclick:function(){hmTab=x[0];draw()}},[x[1]]))});box.appendChild(tabs);
@@ -8328,16 +8333,16 @@ function hmDecorate(){var H=hmS(),k='gobbo';try{k=chKey()}catch(e){}var box=h('d
    e.appendChild(h('span',{class:'hmtx'},[h('b',{text:x[1]}),h('span',{class:'hmowner',text:x[3]?CN[x[3]]+'’s home':'Your first room'}),h('small',{text:x[2]}),x[3]===k?h('span',{class:'hmmine',text:'★ Your companion’s home'}):h('span',{class:'hmmine hmblank','aria-hidden':'true',text:'\u00a0'})]));list.appendChild(e)})}
   else if(t==='classic')list.appendChild(h('p',{class:'hmnote',text:'These pieces belong to the companion homes. Pick one in Themes to use them.'}));
   else Object.keys(HM.SLOTS).filter(function(s){return HM.SLOTS[s][1]===hmTab}).forEach(function(s){var S0=HM.SLOTS[s];list.appendChild(h('h4',{class:'hmsec',text:S0[0]}));
-   S0[2].forEach(function(it){var cur=cfg[s].d===it[0],own=hmOwn(s,it[0]),col=cur?cfg[s].c:cfg[s].c,e=h('div',{class:'hmitem'+(cur?' on':'')});
-    var pick=h('button',{type:'button',class:'hmpick','aria-pressed':String(cur),onclick:function(){draft()[s]={d:it[0],c:cfg[s].c};draw()}});var tb=h('span',{class:'hmthumb'});tb.innerHTML=hmThumb(s,it[0],col,t);pick.appendChild(tb);
+   S0[2].forEach(function(it){var cur=cfg[s].d===it[0],own=hmOwn(s,it[0]),col=cur?cfg[s].c:ownCol(s,it[0]),e=h('div',{class:'hmitem'+(cur?' on':'')});
+    var pick=h('button',{type:'button',class:'hmpick','aria-pressed':String(cur),onclick:function(){if(!cur)tryOn(s,it[0],col)}});var tb=h('span',{class:'hmthumb'});tb.innerHTML=hmThumb(s,it[0],col,t);pick.appendChild(tb);
     pick.appendChild(h('span',{class:'hmtx'},[h('b',{text:it[1]}),h('small',{text:it[0]==='none'?'Keep the ceiling clear':'One piece · '+HM.PAL.length+' colour options'}),own?null:h('em',{class:'hmprice',text:'🪙 '+it[2]})]));e.appendChild(pick);
-    if(it[0]!=='none'){var sw=h('div',{class:'hmsw',role:'group','aria-label':'Colour for '+it[1]});HM.PAL.forEach(function(p,i){sw.appendChild(h('button',{type:'button',class:'hmdot'+(cur&&+cfg[s].c===i?' on':''),style:'background:'+p,'aria-label':HM.PALN[i]+' '+it[1],'aria-pressed':String(cur&&+cfg[s].c===i),title:HM.PALN[i],onclick:function(){draft()[s]={d:it[0],c:i};draw()}}))});e.appendChild(sw)}
+    if(it[0]!=='none'){var sw=h('div',{class:'hmsw',role:'group','aria-label':'Colour for '+it[1]});HM.PAL.forEach(function(p,i){sw.appendChild(h('button',{type:'button',class:'hmdot'+(cur&&+cfg[s].c===i?' on':''),style:'background:'+p,'aria-label':HM.PALN[i]+' '+it[1],'aria-pressed':String(cur&&+cfg[s].c===i),title:HM.PALN[i],onclick:function(){tryOn(s,it[0],i)}}))});e.appendChild(sw)}
     list.appendChild(e)})});
   var lw=h('div',{class:'hmlistw'},[list]),mb=h('button',{type:'button',class:'hmmore','aria-label':'Scroll down for more options',onclick:function(){list.scrollBy({top:list.clientHeight*.8,behavior:'smooth'})}},['More below ↓']);lw.appendChild(mb);
   var chk=function(){lw.classList.toggle('more',list.scrollHeight-list.scrollTop-list.clientHeight>6)};list.addEventListener('scroll',chk,{passive:true});requestAnimationFrame(chk);setTimeout(chk,300);
   box.appendChild(lw);
   var foot=h('div',{class:'hmfoot'}),ok=S.rewardsOff||C.bal>=cost;
-  foot.appendChild(h('span',{class:'hmcost',text:cost&&!S.rewardsOff?('New pieces: 🪙 '+cost+' · you have 🪙 '+C.bal):(changed()?'Previewing your changes':'This is your room as it is now')}));
+  foot.appendChild(h('span',{class:'hmcost',text:cost&&!S.rewardsOff?('New pieces: 🪙 '+cost+' · you have 🪙 '+C.bal):(changed()?trying():'This is your room as it is now')}));
   foot.appendChild(h('button',{type:'button',class:'btn sm',disabled:!changed(),onclick:function(){H.prev=null;H.prevTheme=null;draw()}},['Undo']));
   foot.appendChild(h('button',{type:'button',class:'btn sm pbtn',disabled:!changed()||!ok,onclick:keep},[cost&&!S.rewardsOff?'Buy and keep':'Keep this room']));
   box.appendChild(foot)}
@@ -8877,363 +8882,6 @@ function watch(){mo.observe(document.body,{childList:true,subtree:true})}
 watch();
 })();
 
-/* legal.js: GOBBO's UK policies (web build only). Plain-language, matched to what the app actually does. */
-var GOBBO_OWNER='the GOBBO team',GOBBO_ADDR='',GOBBO_MAIL='hello@gobbo.uk',GOBBO_UPDATED='23 December 2026',GOBBO_MINAGE=16;
-var LEGAL={
-privacy:{t:'Privacy policy',s:[
-['Who we are',['GOBBO (gobbo.uk) is a small independent app run from the UK. For the purposes of UK data protection law (the UK GDPR and the Data Protection Act 2018), we are the “controller” of your personal information.','Contact: '+GOBBO_MAIL+'.']],
-['The short version',['We only collect what Gobbo needs to work. We never sell your information, never show you adverts and never use tracking or analytics. Only you can see the things you add. You can download or delete everything at any time from Settings → Privacy & your data.']],
-['What we collect',['Your account: your email address and your password. Your password is never stored as you typed it; our provider stores only a secure scrambled version (a “hash”) that can’t be turned back into your password.',
- 'The things you add: everything you put into Gobbo, for example your name or nickname, to-dos, habits, notes and brain dumps, calendar entries, birthdays, people and gift lists, money and budgeting entries, pet details, music lists, your profile picture, “About me” answers, your companion, rewards, decorations and your settings.',
- 'Technical information: when you use the site, our hosting and database providers automatically record basic technical details such as your IP address, browser type and the time of your visit, to keep the service secure and working. We don’t use this to track you.',
- 'Emails we send you: account emails only (confirming your email address and resetting your password). We don’t send marketing emails.']],
-['Information about your health',['Gobbo is designed with ADHD and neurodivergent people in mind, and some things you choose to add (for example how you’re feeling, which mode you’re using, or notes about your health) could count as health information, which the law treats as extra sensitive.','We only store this because you choose to add it, and we only use it to show it back to you. When you create an account, we ask for your explicit consent to this. You can withdraw that consent at any time by deleting the information or deleting your account.']],
-['Why we use it (our lawful bases)',['To provide Gobbo to you (contract): storing your account and the things you add, keeping them in sync across your devices, and sending account emails.',
- 'Explicit consent: for any health-related information you choose to add.',
- 'Legitimate interests: keeping the service secure, preventing misuse and fixing problems, using the technical information above.',
- 'Legal obligation: if we are ever legally required to keep or share information.']],
-['If you don’t make an account',['If you choose “just use this device”, everything stays in your browser’s storage on that device and is never sent to us. Clearing your browser data will delete it, so we recommend making an account to keep it safe.']],
-['Who we share it with',['We never sell or rent your information. We use a small number of trusted service providers (“processors”) who handle it only on our instructions:',
- 'Supabase: our database and login provider. Your account and Gobbo data are stored in their London (UK) data centre.',
- 'Netlify: hosts the gobbo.uk website and handles technical logs of visits.',
- 'Our email provider: sends account emails such as confirmations and password resets.',
- 'Google Fonts: only if you use “print” or “save as PDF” in the Almanac, your browser downloads the fonts from Google, which sees your IP address.',
- 'Some of these companies are based in the US or may access data from outside the UK. Where that happens, the transfer is protected by the legal safeguards UK law requires, such as the UK International Data Transfer Addendum or the UK–US Data Bridge.']],
-['How long we keep it',['We keep your account and Gobbo data for as long as you have an account. Gobbo also keeps up to 30 automatic backups of your data, so you can be helped if something goes wrong; these are deleted with your account.',
- 'When you delete your account, your account, your data and your backups are deleted straight away. Copies may remain in our providers’ own security backups for a short time (usually no more than a few weeks) before being overwritten.',
- 'If an account is unused for 3 years, we may email you and then delete it.']],
-['Keeping it safe',['Your data is encrypted while it travels (HTTPS) and when stored. Database rules make sure each person can only ever read and change their own data. Nobody at Gobbo looks at the things you add unless you ask us to help with a problem and give us permission.']],
-['Your rights',['Under UK law you have the right to: access a copy of your information; correct it; delete it; restrict or object to how we use it; take it with you (data portability); and withdraw consent at any time.',
- 'You can do most of this yourself in Settings → Privacy & your data (download my data, delete my account). For anything else, email '+GOBBO_MAIL+'. We will reply within one month. We won’t charge you.']],
-['Complaints',['If you’re unhappy with how we’ve handled your information, please tell us first at '+GOBBO_MAIL+' with “Complaint” in the subject. We will acknowledge your complaint within 30 days, look into it and let you know the outcome without undue delay.',
- 'You also have the right to complain to the Information Commissioner’s Office (ICO): ico.org.uk/make-a-complaint, or call 0303 123 1113.']],
-['Children',['Gobbo is for people aged '+GOBBO_MINAGE+' and over. We don’t knowingly hold accounts for anyone younger. If you think a child under '+GOBBO_MINAGE+' has made an account, email us and we will delete it.']],
-['Changes',['If we change this policy in a way that matters, we will tell you in the app before it takes effect. Last updated: '+GOBBO_UPDATED+'.']]]},
-terms:{t:'Terms of use',s:[
-['About these terms',['These terms are an agreement between you and GOBBO (“we”), a small independent app run from the UK (email: '+GOBBO_MAIL+'). By creating an account or using gobbo.uk you agree to them. Please also read our Privacy policy, which explains how we look after your information.']],
-['Who can use Gobbo',['You must be '+GOBBO_MINAGE+' or over. You must give a real email address you can access, and keep your password private. You’re responsible for what happens under your account, so let us know straight away if you think someone else has used it.']],
-['What Gobbo is (and isn’t)',['Gobbo is a free personal organiser with game-like features. It is not medical, mental-health, financial, legal or professional advice, and it is not a replacement for a doctor, therapist, financial adviser or emergency service. If you are in crisis or worried about your safety, contact your GP, call NHS 111, Samaritans on 116 123, or 999 in an emergency.',
- 'Money features are for your own planning and tracking only. Gobbo doesn’t connect to your bank and can’t move or hold real money.']],
-['Coins, rewards and items',['Coins (doubloons), rewards, outfits, decorations and other in-app items are just for fun. They have no real-money value, can’t be bought, sold, exchanged or cashed out, and aren’t your property. There are no payments, loot boxes or in-app purchases.']],
-['Your content',['Everything you add to Gobbo stays yours. You give us permission to store it and show it back to you only so we can run the service. We don’t claim ownership of it and we don’t use it for anything else.']],
-['Fair use',['Please don’t misuse Gobbo: for example, don’t try to access other people’s accounts or data, break or overload the service, copy or reverse-engineer it, or use it for anything illegal. We may suspend or close accounts that do this, and we’ll tell you why unless the law stops us.']],
-['Our content',['The Gobbo name, logo, characters, illustrations and app design belong to us. You may use them only as part of using Gobbo.']],
-['Availability and changes',['We work hard to keep Gobbo running and your data safe, but we can’t promise it will always be available or free of errors. We recommend downloading a copy of your data from time to time (Settings → Privacy & your data). We may change or improve features, and if we ever need to close Gobbo we will give you at least 30 days’ notice so you can download your data.']],
-['Our responsibility to you',['Nothing in these terms limits your legal rights as a consumer, or our responsibility for death or personal injury caused by our negligence, or for fraud. Gobbo is provided free for personal, non-commercial use, and as far as the law allows we aren’t responsible for indirect losses or for decisions you make based on what you track in Gobbo.']],
-['Ending your account',['You can stop using Gobbo and delete your account at any time in Settings → Privacy & your data. This deletes your data permanently.']],
-['Changes to these terms',['If we make important changes, we will tell you in the app before they take effect. If you don’t agree, you can delete your account.']],
-['Law and contact',['These terms are governed by the law of England and Wales. If you live elsewhere in the UK you can also bring claims in your local courts. Questions or problems? Email '+GOBBO_MAIL+' and we’ll do our best to sort it out. Last updated: '+GOBBO_UPDATED+'.']]]},
-cookies:{t:'Cookies & storage',s:[
-['The short version',['Gobbo doesn’t use advertising, analytics or tracking cookies, so there’s nothing for you to accept or reject. We only store what’s strictly necessary for the app to work, which the law allows without asking.']],
-['What we store on your device',['Your Gobbo data (browser local storage): your things and settings, so the app works offline and loads quickly.',
- 'Your sign-in (local storage, or session storage if you untick “Keep me signed in”): a secure token that keeps you logged in. Deleted when you log out.',
- 'Small preferences: for example whether you chose “just use this device”, whether to keep you signed in, and the date of your last automatic backup.']],
-['Third parties',['We don’t let any third party place cookies through Gobbo. If you print or save an Almanac as a PDF, your browser fetches fonts from Google Fonts, which may see your IP address but doesn’t set cookies for this.']],
-['Managing storage',['Logging out removes your sign-in and your Gobbo data from that device (it stays safe in your account). You can also clear Gobbo’s storage in your browser settings, but if you don’t have an account this will permanently delete your things. Last updated: '+GOBBO_UPDATED+'.']]]},
-contact:{t:'Contact & complaints',s:[
-['Get in touch',['Questions, ideas, problems or data requests: email '+GOBBO_MAIL+'. A real person will reply, usually within a few days and always within one month for data requests.']],
-['Complaints',['Put “Complaint” in the subject line. We will acknowledge it within 30 days and tell you what we’re doing about it. If you’re unhappy with how we handle your personal information, you can also contact the ICO at ico.org.uk/make-a-complaint or 0303 123 1113.']],
-['Who runs Gobbo',['GOBBO is a small independent app made in the UK.']]]}};
-
-/* ===== Stage 12: real accounts (Supabase). Only active on Gobbo's own web address. ===== */
-(function(){
-var SB_URL='https://ivxvogbhsuughxptrkhf.supabase.co',SB_KEY='sb_publishable_VGiLvgtR1a2_7X8EL5zr4Q_nBCbyDta';
-var host=location.hostname||'';
-var ON=(location.protocol==='https:'&&!/claude|anthropic|usercontent/i.test(host))||/[?&]sb=1\b/.test(location.search);
-if(!ON||!window.supabase||!window.supabase.createClient)return;
-var KEEP='gobbo-keep';function keepOn(){return localStorage.getItem(KEEP)!=='0'}
-var authStore={getItem:function(k){var v=localStorage.getItem(k);return v!=null?v:sessionStorage.getItem(k)},
- setItem:function(k,v){if(keepOn()){localStorage.setItem(k,v);sessionStorage.removeItem(k)}else{sessionStorage.setItem(k,v);localStorage.removeItem(k)}},
- removeItem:function(k){localStorage.removeItem(k);sessionStorage.removeItem(k)}};
-var sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'gobbo-auth',storage:authStore}});
-var user=null,pushT=null,lastPushed='',chan=null,pending=null,LOCAL_ONLY='gobbo-local-only',BK_DAY='gobbo-backup-day',OWNER='gobbo-owner',ready=false,welWait=!localStorage.getItem('gobbo-local-only');
-window.gobboUser=function(){return user};
-window.__sb=sb;
-function stamp(){return S.ts||0}
-function packState(){var c=JSON.parse(JSON.stringify(S));delete c.cur;delete c.navOpen;return c}
-function applyRemote(d){try{var keepCur=S.cur;S=d;S.cur=keepCur;try{migrate2()}catch(e){}if(!PAL[S.palette]){S.palette='sorbet';S.accent=PAL.sorbet.accent}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}lastPushed=JSON.stringify(packState());theme();render();try{spot()}catch(e){}setStatus('☁️ Up to date')}catch(e){setStatus('⚠️ Couldn’t load your account')}}
-async function backup(reason,data){try{await sb.from('gobbo_backups').insert({user_id:user.id,data:data,reason:reason});var r=await sb.from('gobbo_backups').select('id').eq('user_id',user.id).order('created_at',{ascending:false}).range(30,200);if(r.data&&r.data.length)await sb.from('gobbo_backups').delete().in('id',r.data.map(function(x){return x.id}))}catch(e){}}
-async function push(){if(!user||!ready)return !user;var data=packState(),j=JSON.stringify(data);if(j===lastPushed)return true;setStatus('saving');
- var r=await sb.from('gobbo_state').upsert({user_id:user.id,data:data,version:stamp(),updated_at:new Date().toISOString()});
- if(r.error){setStatus('⚠️ Saved on this device. Will retry.');clearTimeout(pushT);pushT=setTimeout(push,15000);return false}
- lastPushed=j;setStatus('☁️ Saved to your account');
- var day=ymd(t0());if(localStorage.getItem(BK_DAY)!==user.id+day){localStorage.setItem(BK_DAY,user.id+day);backup('daily',data)}return true}
-var oCS=cloudSave;cloudSave=function(){if(!user)return oCS.apply(this,arguments);clearTimeout(pushT);pushT=setTimeout(push,1200)};
-function typing(){var a=document.activeElement;return a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'||a.isContentEditable)}
-function maybeApply(row){if(!row||!row.data)return;if((row.version||0)<=stamp())return;if(typing()||document.querySelector('#layer2 .drawer,#layer2 .gp')){pending=row;return}pending=null;applyRemote(row.data)}
-document.addEventListener('focusout',function(){if(pending)setTimeout(function(){if(pending&&!typing())maybeApply(pending)},400)});
-async function pull(){var r=await sb.from('gobbo_state').select('data,version').eq('user_id',user.id).maybeSingle();
- if(r.error){setStatus('⚠️ Couldn’t reach your account. Working on this device.');return}
- var mine=localStorage.getItem(OWNER)===user.id;ready=true;
- if(!r.data){localStorage.setItem(OWNER,user.id);await push();await backup('first-sign-in',packState());return}
- if(!mine){localStorage.setItem(OWNER,user.id);var rd=r.data.data||{};
-  if(!(rd.welcome>=6)&&S.welcome>=6){await backup('replaced-empty-account',rd);lastPushed='';await push();return}
-  if(S.welcome>=6)await backup('device-data-before-sign-in',packState());applyRemote(r.data.data);return}
- if((r.data.version||0)>stamp()){await backup('before-sync-from-cloud',packState());applyRemote(r.data.data)}
- else if((r.data.version||0)<stamp())await push();
- else lastPushed=JSON.stringify(r.data.data)}
-function listen(){if(chan)sb.removeChannel(chan);chan=sb.channel('gobbo-'+user.id).on('postgres_changes',{event:'*',schema:'public',table:'gobbo_state',filter:'user_id=eq.'+user.id},function(p){maybeApply(p.new)}).subscribe()}
-document.addEventListener('visibilitychange',function(){if(!document.hidden&&user)pull().catch(function(){})});
-async function signedIn(u){user=u;ready=false;welWait=true;closeAuth(true);try{await pull()}catch(e){}ready=true;listen();render();welGo()}
-function signedOut(){user=null;if(chan){sb.removeChannel(chan);chan=null}}
-
-
-/* ---------- desktop welcome: what Gobbo is ---------- */
-function ico(k,cls){return h('img',{class:cls||'sbico',src:gIcoUrl(k),alt:'',draggable:'false'})}
-function buddy(k){var el;try{el=chDraw(k,function(){_wOver={};try{return goblin('',null,'happy',110)}finally{_wOver=null}})}catch(e){el=null}
- var c=(typeof CH!=='undefined'&&CH[k])||{n:k};
- return h('div',{class:'sbbud sbb-'+k},[h('div',{class:'sbbfig','aria-hidden':'true'},[el||h('img',{src:G_IMG,alt:''})]),h('span',{class:'sbbname',text:c.n||k})])}
-function kingdomSVG(){var K='#371717',o=[];
- function P(d,f,w){o.push('<path d="'+d+'" fill="'+(f||'none')+'" stroke="'+K+'" stroke-width="'+(w||3.5)+'" stroke-linejoin="round" stroke-linecap="round"/>')}
- function SH(d,op){o.push('<path d="'+d+'" fill="'+K+'" opacity="'+(op||.1)+'"/>')}
- function HL(d){o.push('<path d="'+d+'" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".75"/>')}
- function R(x,y,w,hh,f,rx){o.push('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+hh+'" rx="'+(rx||0)+'" fill="'+f+'" stroke="'+K+'" stroke-width="3.5"/>')}
- function C(x,y,r,f,w){o.push('<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+K+'" stroke-width="'+(w==null?3.5:w)+'"/>')}
- function win(x,y,w,hh){R(x,y,w,hh,'#FFE27A',w/2);P('M'+(x+w/2)+' '+(y+4)+' V'+(y+hh)+' M'+x+' '+(y+hh*.55)+' H'+(x+w),null,2.2);SH('M'+(x+w/2)+' '+(y+2)+' A'+(w/2)+' '+(w/2)+' 0 0 1 '+(x+w)+' '+(y+w/2)+' V'+(y+hh)+' H'+(x+w/2)+'Z',.08)}
- function shadow(x,y,w){o.push('<ellipse cx="'+x+'" cy="'+y+'" rx="'+w+'" ry="'+(w*.18)+'" fill="'+K+'" opacity=".12"/>')}
- function bricks(x,y,w,hh){var s='';for(var r=0;r<hh/22-1;r++){var yy=y+14+r*22,off=(r%2)*14;s+='M'+(x+8+off)+' '+yy+' h12 ';if(w>50)s+='M'+(x+w-30+off/2)+' '+(yy+6)+' h10 '}P(s,null,2)}
- function tower(x,base,w,hgt,body,roof,flag,win2){var y=base-hgt;shadow(x+w/2,base,w*.8);R(x,y,w,hgt,body);SH('M'+(x+w*.68)+' '+(y+2)+' H'+(x+w-2)+' V'+(base-2)+' H'+(x+w*.68)+'Z');bricks(x,y+20,w,hgt-30);
-  P('M'+(x-10)+' '+y+' L'+(x+w/2)+' '+(y-w*1.2)+' L'+(x+w+10)+' '+y+'Z',roof);SH('M'+(x+w/2)+' '+(y-w*1.2+4)+' L'+(x+w+7)+' '+(y-2)+' H'+(x+w/2)+'Z',.12);HL('M'+(x+w/2-6)+' '+(y-w*1.2+16)+' L'+(x+4)+' '+(y-8));
-  P('M'+(x+w*.2)+' '+(y-w*.35)+' l'+(w*.15)+' 0 M'+(x+w*.45)+' '+(y-w*.7)+' l'+(w*.12)+' 0 M'+(x+w*.55)+' '+(y-w*.3)+' l'+(w*.18)+' 0',null,2);
-  P('M'+(x+w/2)+' '+(y-w*1.2)+' V'+(y-w*1.2-40),null,3);o.push('<path class="sbflag" d="M'+(x+w/2)+' '+(y-w*1.2-40)+' l30 9 l-30 9z" fill="'+flag+'" stroke="'+K+'" stroke-width="3" stroke-linejoin="round"/>');
-  for(var i=0;i<(win2||1);i++)win(x+w/2-10,y+26+i*58,20,30)}
- function house(x,base,w,hgt,body,roof){shadow(x+w/2,base,w*.75);R(x+w*.62,base-hgt-w*.55,10,26,'#C9B8EE');R(x,base-hgt,w,hgt,body);SH('M'+(x+w*.7)+' '+(base-hgt+2)+' H'+(x+w-2)+' V'+(base-2)+' H'+(x+w*.7)+'Z');
-  P('M'+(x-12)+' '+(base-hgt)+' L'+(x+w/2)+' '+(base-hgt-w*.7)+' L'+(x+w+12)+' '+(base-hgt)+'Z',roof);SH('M'+(x+w/2)+' '+(base-hgt-w*.7+4)+' L'+(x+w+8)+' '+(base-hgt-2)+' H'+(x+w/2)+'Z',.12);HL('M'+(x+w/2-6)+' '+(base-hgt-w*.7+12)+' L'+(x-2)+' '+(base-hgt-6));
-  R(x+w/2-10,base-30,20,30,'#A8714C',10);P('M'+(x+w/2)+' '+(base-28)+' V'+base,null,1.8);C(x+w/2+5,base-14,1.8,K,0);win(x+7,base-hgt+12,16,18)}
- function shroom(x,base,s,cap){o.push('<g transform="translate('+x+' '+base+') scale('+s+')">');shadow(0,0,40);R(-18,-62,36,62,'#FFF3DC',10);SH('M6 -60 H16 V-4 H6Z');R(-8,-32,16,32,'#A8714C',8);win(-24,-56,12,14);P('M-58 -58 Q0 -130 58 -58Z',cap);SH('M0 -94 Q40 -90 55 -60 H0Z',.12);HL('M-40 -68 Q-30 -94 -6 -102');o.push('<circle cx="-24" cy="-80" r="8" fill="#fff" stroke="'+K+'" stroke-width="2"/><circle cx="16" cy="-90" r="6" fill="#fff" stroke="'+K+'" stroke-width="2"/><circle cx="36" cy="-70" r="5" fill="#fff" stroke="'+K+'" stroke-width="2"/></g>')}
- function tree(x,base,s,f){o.push('<g transform="translate('+x+' '+base+') scale('+s+')">');shadow(0,0,36);R(-7,-44,14,44,'#A8714C');P('M0 -170 L50 -44 L-50 -44Z',f||'#6FBF73');P('M0 -170 L30 -120 L-30 -120Z',f||'#6FBF73');SH('M0 -166 L48 -46 L0 -46Z',.12);P('M-26 -80 l10 6 M14 -100 l10 6 M-8 -130 l8 5',null,2.5);o.push('</g>')}
- function round(x,base,s){o.push('<g transform="translate('+x+' '+base+') scale('+s+')">');shadow(0,0,40);R(-6,-36,12,36,'#A8714C');C(0,-70,42,'#8FCB6E');SH('M0 -112 A42 42 0 0 1 0 -28 A30 42 0 0 0 0 -112Z',.12);HL('M-28 -86 A30 30 0 0 1 -10 -104');[[-14,-62,'#F07A8C'],[14,-80,'#F07A8C'],[18,-50,'#F07A8C']].forEach(function(a){C(a[0],a[1],5,a[2],2)});o.push('</g>')}
- function cloud(x,y,s){o.push('<path class="sbcloud" d="M'+x+' '+y+' h'+(140*s)+' a'+(24*s)+' '+(24*s)+' 0 0 0 -10 -42 a'+(32*s)+' '+(32*s)+' 0 0 0 -56 -20 a'+(38*s)+' '+(38*s)+' 0 0 0 -66 20 a'+(24*s)+' '+(24*s)+' 0 0 0 -8 42z" fill="#fff" stroke="'+K+'" stroke-width="3.5"/>')}
- // sky
- o.push('<rect width="1600" height="900" fill="#F6EFFF"/>');
- o.push('<circle cx="1440" cy="250" r="78" fill="#FFF3B0" opacity=".7"/>');C(1440,250,52,'#FFE27A');HL('M1405 235 A38 38 0 0 1 1425 212');
- o.push('<g fill="#FFD84D" stroke="'+K+'" stroke-width="3">');[[150,250],[420,230],[700,250],[1090,240],[1560,330],[60,330],[900,200]].forEach(function(p){o.push('<path d="M'+p[0]+' '+(p[1]-14)+' l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z"/>')});o.push('</g>');
- cloud(160,300,.8);cloud(700,250,.7);cloud(1180,260,.8);cloud(1500,350,.6);
- // balloon + dragon + birds
- o.push('<g class="sbballoon"><g transform="translate(0 70)">');P('M260 330 Q215 260 260 220 Q305 260 260 330Z','#F0AFD2');P('M232 250 H288',null,3);P('M246 330 L252 352 M274 330 L268 352',null,3);R(248,350,24,18,'#C58A5A',3);o.push('</g></g>');
- o.push('<g class="sbdragon"><g transform="translate(1230 330) scale(.95)">');
-  P('M-58 18 q-30 6 -46 -10 q12 4 20 -6 q10 14 30 6z','#8FCB6E');
-  P('M-10 -6 q-30 -58 -70 -46 q14 10 8 22 q16 -4 22 10 q16 -6 24 10z','#C5F400');P('M-48 -48 l12 34 M-30 -40 l10 30',null,2);
-  o.push('<ellipse cx="-10" cy="12" rx="52" ry="30" fill="#8FCB6E" stroke="'+K+'" stroke-width="3.5"/>');P('M-44 22 q34 22 68 4','#E7F7C6',2.5);P('M-34 28 l4 -6 M-18 32 l3 -7 M-2 32 l2 -7 M12 28 l1 -7',null,2);
-  P('M-30 -16 l6 -12 l6 10 M-14 -20 l6 -12 l6 12 M2 -18 l6 -10 l4 12','#F0AFD2',2.5);
-  C(42,-14,26,'#8FCB6E');P('M58 -6 q22 -2 24 10 q-4 10 -26 6','#8FCB6E');C(74,2,2,K,0);P('M34 -38 l-4 -16 l12 10 M50 -36 l4 -16 l6 14','#FFD84D',2.5);
-  C(46,-18,6,K,0);o.push('<circle cx="48" cy="-20" r="2" fill="#fff"/>');o.push('<ellipse cx="34" cy="-4" rx="6" ry="3.5" fill="#F0AFD2" opacity=".8"/>');P('M60 8 q6 4 12 0',null,2);
-  P('M-24 38 v10 h10 v-10 M14 38 v10 h10 v-10','#8FCB6E',2.5);
-  P('M-100 8 q-12 -12 -2 -22 q6 10 14 8','#F0AFD2',2.5);
-  o.push('</g></g>');
- P('M560 250 q10 -10 20 0 q10 -10 20 0',null,3.5);P('M610 280 q8 -8 16 0 q8 -8 16 0',null,3.5);P('M1000 300 q8 -8 16 0 q8 -8 16 0',null,3.5);
- // back range for depth
- P('M0 560 L0 400 L90 330 L200 380 L320 250 L470 360 L600 280 L720 330 L860 200 L990 300 L1130 240 L1260 350 L1400 260 L1520 330 L1600 290 L1600 560Z','#E2D6F7',3);
- // far mountains
- P('M0 620 L0 470 L140 360 L260 450 L400 300 L540 430 L660 340 L800 250 L940 350 L1060 300 L1200 420 L1330 320 L1460 410 L1600 330 L1600 620Z','#CDB8EE');
- [[140,360,260,450],[400,300,540,430],[800,250,940,350],[1060,300,1200,420],[1330,320,1460,410],[660,340,800,250]].forEach(function(m){if(m[2]<m[0])return;SH('M'+m[0]+' '+m[1]+' L'+m[2]+' '+m[3]+' L'+(m[2]-30)+' 620 L'+(m[0]+10)+' 620Z',.09)});
- P('M360 336 L400 300 L440 336 L420 330 L400 346 L380 330Z','#fff',3);P('M760 284 L800 250 L840 284 L820 278 L800 294 L780 278Z','#fff',3);P('M1290 354 L1330 320 L1370 354 L1350 348 L1330 362 L1310 348Z','#fff',3);
- // castle on the hill at the back (centre)
- P('M560 640 Q800 470 1040 640Z','#B7DE95');
- R(690,470,220,120,'#EDE3FA');P('M690 470 v-20 h24 v20 h22 v-20 h24 v20 h22 v-20 h24 v20 h22 v-20 h24 v20 h22 v-20 h24 v20 h12','#EDE3FA');bricks(690,480,220,100);SH('M860 472 H908 V588 H860Z');win(712,500,18,26);win(870,500,18,26);P('M770 590 v-58 a30 30 0 0 1 60 0 v58z','#A8714C');P('M785 590 v-62 M800 590 v-66 M815 590 v-62',null,2);P('M770 548 h60',null,2);
- tower(640,590,60,230,'#EDE3FA','#B48BE0','#C5F400',2);tower(762,470,76,170,'#EDE3FA','#F0AFD2','#FFD84D',2);tower(900,590,60,250,'#EDE3FA','#B48BE0','#F0AFD2',2);
- // bunting
- P('M640 400 Q770 440 900 380',null,3);[0,1,2,3,4,5].forEach(function(i){var x=660+i*40,y=405+Math.sin(i/5*3.14)*20+ (i<3?i*3:0);o.push('<path d="M'+x+' '+y+' l10 18 l10 -18z" fill="'+['#C5F400','#F0AFD2','#FFD84D','#9FD8F0','#B48BE0','#C5F400'][i]+'" stroke="'+K+'" stroke-width="2.5"/>')});
- // floating island with a little tower
- o.push('<g class="sbballoon" style="animation-delay:-3s"><g transform="translate(0 130)">');P('M470 200 h120 q-20 40 -60 50 q-40 -10 -60 -50z','#B7DE95',4);P('M478 200 q52 -14 104 0','#8FCB6E',4);R(515,150,30,50,'#FFF3DC');P('M509 150 L530 118 L551 150Z','#F07A8C',4);R(524,168,12,16,'#FFD84D',6);o.push('</g></g>');
- // side hills with towns
- P('M-20 660 Q180 520 420 640Z','#B7DE95');P('M1180 640 Q1420 510 1620 650Z','#B7DE95');
- shroom(265,612,.8,'#B48BE0');house(110,620,56,52,'#E7F7C6','#B48BE0');
- round(1455,604,.9);tree(1490,600,.6,'#5FAE6A');house(1380,604,54,52,'#FFF3DC','#F07A8C');
- // middle ground
- P('M0 900 L0 640 Q200 580 420 630 Q620 680 800 650 Q1000 610 1200 640 Q1420 670 1600 610 L1600 900Z','#9ED37E');
- // river and bridge
- P('M330 900 Q360 780 470 720 Q560 680 640 660','#9FD8F0',5);P('M470 900 Q480 800 560 740 Q620 700 700 670','#9FD8F0',0);
- // windmill (left)
- R(150,470,60,140,'#FFF3DC');P('M140 470 L180 420 L220 470Z','#F07A8C');o.push('<g class="sbmill" style="transform-origin:180px 450px">');P('M180 450 L120 390 L132 378 Z M180 450 L240 390 L252 402Z M180 450 L240 510 L228 522Z M180 450 L120 510 L108 498Z','#fff',4);o.push('</g>');C(180,450,8,'#8C5A3C',4);
- // houses and shrooms left
- house(40,650,70,70,'#FFF3DC','#B48BE0');house(250,640,60,60,'#E7F7C6','#F07A8C');shroom(120,700,.9,'#F07A8C');shroom(380,690,.7,'#B48BE0');
- tree(20,720,.9);round(330,680,.9);
- // wizard tower right
- R(1300,430,70,210,'#B6C8F2');P('M1288 430 L1335 330 L1382 430Z','#4C4C9E');o.push('<g fill="#FFD84D">');o.push('<circle cx="1325" cy="390" r="5"/><circle cx="1345" cy="370" r="4"/><circle cx="1335" cy="405" r="3"/></g>');R(1326,470,18,28,'#FFD84D',9);R(1326,540,18,28,'#FFD84D',9);
- house(1170,650,70,60,'#FFF3DC','#6FBF73');house(1440,640,80,70,'#FCE1EC','#B48BE0');shroom(1110,690,.8,'#F07A8C');shroom(1540,700,.9,'#F07A8C');
- tree(1240,660,.8);round(1410,690,.95);
- // foreground meadow flowers
- o.push('<g stroke="'+K+'" stroke-width="2.5">');[[90,800,'#F0AFD2'],[260,840,'#FFD84D'],[1330,820,'#F0AFD2'],[1490,850,'#FFD84D'],[1420,780,'#fff'],[180,760,'#fff']].forEach(function(f){o.push('<circle cx="'+f[0]+'" cy="'+f[1]+'" r="9" fill="'+f[2]+'"/><circle cx="'+f[0]+'" cy="'+f[1]+'" r="3" fill="#FFD84D"/>')});o.push('</g>');
- return '<svg class="sbkingdom" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'+o.join('')+'</svg>'}
-
-function introPanel(){
- var logo=null;try{logo=h('img',{class:'sblogo',src:LOGOS.black,alt:'GOBBO'})}catch(e){logo=h('b',{class:'sblogo',text:'GOBBO'})}
- var bg=h('div',{class:'sbbg'});bg.innerHTML=kingdomSVG();
- var K='#371717';
- function hy(x){var t=Math.min(1,Math.abs((x-.5)/.68));return 1-Math.pow(1-Math.pow(t,2.1),.55)}
- var pts=[];for(var i=0;i<=100;i++){var x=i/100;pts.push((x*1000).toFixed(1)+' '+(hy(x)*1000).toFixed(1))}
- var hill=h('div',{class:'sbbighill','aria-hidden':'true'});
- hill.innerHTML='<svg viewBox="0 0 1000 1000" preserveAspectRatio="none"><path d="M0 1010 L'+pts.join(' L')+' L1000 1010Z" fill="#C5F400" stroke="#371717" stroke-width="6" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><path d="M'+pts.slice(18,83).map(function(p){var a=p.split(' ');return a[0]+' '+(+a[1]+26)}).join(' L')+'" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="10" vector-effect="non-scaling-stroke" stroke-linecap="round"/>'+[[.42,'#B6E600'],[.7,'#A9D800']].map(function(b){var q=[];for(var i=0;i<=100;i++){var x=i/100;q.push((x*1000)+' '+((hy(x)+(1-hy(x))*b[0]+ Math.sin(i/6)*.012)*1000).toFixed(1))}return '<path d="M0 1010 L'+q.join(' L')+' L1000 1010Z" fill="'+b[1]+'"/>'}).join('')+'</svg>';
- (function(){var K='#371717',F=['#F0AFD2','#FFD84D','#fff','#9FD8F0','#B48BE0','#F07A8C'];
-  function flower(c){return '<svg viewBox="-20 -20 40 52"><path d="M0 8 V30" stroke="'+K+'" stroke-width="3"/><path d="M0 22 q-10 -2 -12 -10 q8 0 12 8z" fill="#6FBF73" stroke="'+K+'" stroke-width="2.5"/>'+[0,72,144,216,288].map(function(a){var r=a*Math.PI/180;return '<circle cx="'+(Math.cos(r)*8).toFixed(1)+'" cy="'+(Math.sin(r)*8).toFixed(1)+'" r="7" fill="'+c+'" stroke="'+K+'" stroke-width="2.5"/>'}).join('')+'<circle r="5" fill="#FFD84D" stroke="'+K+'" stroke-width="2.5"/></svg>'}
-  function tuft(){return '<svg viewBox="0 0 40 24"><path d="M4 24 Q8 8 12 2 Q13 14 18 24 Q20 6 26 0 Q25 14 26 24 Q30 10 36 6 Q33 16 34 24" fill="#9BDB2E" stroke="'+K+'" stroke-width="2.5" stroke-linejoin="round"/></svg>'}
-  function mush(c){return '<svg viewBox="-24 -30 48 46"><rect x="-7" y="-6" width="14" height="20" rx="6" fill="#FFF3DC" stroke="'+K+'" stroke-width="2.5"/><path d="M-20 -4 Q0 -40 20 -4Z" fill="'+c+'" stroke="'+K+'" stroke-width="2.5"/><circle cx="-6" cy="-14" r="3" fill="#fff"/><circle cx="6" cy="-10" r="2.5" fill="#fff"/></svg>'}
-  function bushy(){return '<svg viewBox="0 0 120 70"><ellipse cx="60" cy="66" rx="52" ry="6" fill="'+K+'" opacity=".12"/><path d="M8 66 c-6 -26 14 -40 30 -34 c4 -22 36 -28 46 -8 c18 -8 34 10 28 26 c6 6 4 14 0 16z" fill="#8FCB6E" stroke="'+K+'" stroke-width="3" stroke-linejoin="round"/><path d="M70 30 c16 -4 30 8 28 24 L70 66z" fill="'+K+'" opacity=".1"/><path d="M26 44 q4 -8 12 -8 M56 32 q6 -6 14 -4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>'+[[30,50],[64,40],[90,52]].map(function(p,i){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="'+F[i*2]+'" stroke="'+K+'" stroke-width="2"/>'}).join('')+'</svg>'}
-  function stone(){return '<svg viewBox="0 0 60 30"><ellipse cx="30" cy="24" rx="26" ry="6" fill="'+K+'" opacity=".1"/><path d="M6 22 q0 -16 22 -16 q24 0 26 14 q-2 6 -24 6 q-22 0 -24 -4z" fill="#E7DFF2" stroke="'+K+'" stroke-width="2.5"/><path d="M34 8 q14 2 18 12 q-8 4 -18 4z" fill="'+K+'" opacity=".1"/><path d="M14 14 q6 -5 12 -5" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>'}
-  var spots=[[20,55,'f',0],[23,80,'f',3],[18,92,'m','#F07A8C'],[25,96,'t'],
-             [80,55,'f',4],[77,80,'f',1],[82,92,'m','#B48BE0'],[75,96,'t'],
-             [40,96,'f',2],[60,95,'f',5],[50,97,'s']];
-  var g=h('div',{class:'sbmeadow','aria-hidden':'true'});
-  var cl=[];spots.forEach(function(s,k){cl.push(s);if(s[2]=='f'){cl.push([s[0]+1.6,s[1]+3,'f',(s[3]+2)%6]);cl.push([s[0]-1.4,s[1]+4.5,'t'])}});spots=cl.concat([[13,88,'b'],[87,88,'b']]);
-  spots.forEach(function(s,k){var d=h('div',{class:'sbm sbm'+s[2],style:'left:'+s[0]+'%;top:'+s[1]+'%;--d:'+(k%5*.4)+'s'});d.innerHTML=s[2]=='f'?flower(F[s[3]]):s[2]=='t'?tuft():s[2]=='b'?bushy():s[2]=='s'?stone():mush(s[3]);g.appendChild(d)});
-  hill.appendChild(g)})();
-
- var crew=h('div',{class:'sbcrew2','aria-hidden':'true'});
- [['moth','happy'],['wick','happy'],['gobbo','happy'],['cricket','happy']].forEach(function(c,i){var el;try{el=chDraw(c[0],function(){_wOver={};try{return goblin('',null,c[1],160)}finally{_wOver=null}})}catch(e){el=h('img',{src:G_IMG,alt:''})}var cx=[.3,.42,.58,.7][i];crew.appendChild(h('div',{class:'sbpk p'+i,'data-x':cx,style:'--hy:'+hy(cx).toFixed(4)},[el]))});
- function tilt(){var W=innerWidth,hh=hill.getBoundingClientRect().height||innerHeight*.6;crew.querySelectorAll('.sbpk').forEach(function(p){var x=+p.dataset.x,dy=(hy(x+.01)-hy(x-.01))*hh,dx=.02*W;p.style.setProperty('--tilt',(Math.atan2(dy,dx)*180/Math.PI*1.4).toFixed(1)+'deg')})}
- setTimeout(tilt,0);addEventListener('resize',tilt);
- function feat(k,t,d,c){return h('div',{class:'sbsign '+c},[h('span',{class:'sbfi','aria-hidden':'true'},[ico(k)]),h('div',{},[h('b',{text:t}),h('span',{text:d})])])}
- var left=h('div',{class:'sbcol sbcolL'},[
-  h('div',{class:'sbscroll'},[h('b',{class:'sbsct',text:'A gamified life organiser'}),h('p',{text:'Gobbo is a cosy, game-like organiser made for ADHD and neurodivergent brains, and anyone who finds everyday life a bit much. Get things done, earn rewards, and never get guilt-tripped.'})]),
-  feat('checkbox','To-dos & daily planning','Break big jobs into tiny steps and pick 3 main things a day.','c0'),
-  feat('ledger','Money & budgeting','Budgets, bills, spending and paying off debt, made friendly.','c2'),
-  feat('calendar','Calendar & important dates','Birthdays, gift lists and reminders in one place.','c3')]);
- var right=h('div',{class:'sbcol sbcolR'},[
-  feat('seedling','Habits & routines','Build gentle habits, with streaks that never shame you.','c4'),
-  feat('potion','Modes for how you feel','Focus, Brain Fog and Stuck modes reshape the app to fit your day.','c1'),
-  feat('coins','Rewards that feel like a game','Earn coins for getting things done, dress up your companion and decorate their home.','c5'),
-  feat('thought','Notes & brain dumps','Catch stray thoughts before they wander off.','c6')]);
- function info(t){var d=h('div',{class:'sbinfo',role:'dialog','aria-modal':'true','aria-label':t[0]});var box=h('div',{class:'sbinfob'},[h('b',{class:'sbinfot',text:t[0]}),h('p',{text:t[1]}),h('button',{type:'button',class:'btn sm',onclick:function(){d.remove()}},['Close'])]);d.appendChild(box);d.addEventListener('click',function(e){if(e.target===d)d.remove()});d.addEventListener('keydown',function(e){if(e.key==='Escape')d.remove()});document.body.appendChild(d);box.querySelector('button').focus()}
- var foot=h('footer',{class:'sbfoot'},[h('span',{text:'© '+new Date().getFullYear()+' Gobbo'})].concat(['privacy','terms','cookies','contact'].map(function(k){return h('button',{type:'button',class:'sbflink',onclick:function(){docView(k)}},[{privacy:'Privacy',terms:'Terms',cookies:'Cookies',contact:'Contact'}[k]])})));
- var wrap=h('section',{class:'sbintro','aria-label':'What Gobbo is'},[bg,h('div',{class:'sbtop'},[h('div',{class:'sbtoprow'},[h('img',{class:'sbg',src:G_IMG,alt:''}),logo]),h('p',{class:'sbhero',role:'heading','aria-level':'2',text:'Less chaos, more questing.'})]),left,right,crew,hill]);
- wrap._foot=foot;
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  var raf=0;document.addEventListener('pointermove',function(e){if(!document.body.contains(wrap)||document.documentElement.classList.contains('calm'))return;if(raf)return;raf=requestAnimationFrame(function(){raf=0;
-   wrap.querySelectorAll('.sbpk').forEach(function(p){var r=p.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2);p.style.setProperty('--lean',Math.max(-8,Math.min(8,dx/45)).toFixed(1)+'deg')})})},{passive:true})}
- return wrap}
-/* ---------- welcome / sign-in screen ---------- */
-var ov=null;
-function closeAuth(fromSignIn){if(ov){ov.remove();ov=null}document.documentElement.classList.remove('sbopen');if(!fromSignIn&&!user&&welWait)welGo()}
-function field(lbl,type,ac,ph){var id='sbf'+Math.random().toString(36).slice(2,7);var inp=h('input',{id:id,class:'f sbin',type:type,autocomplete:ac,placeholder:ph||'',required:'required'});var wrap=h('div',{class:'sbfield'},[h('label',{for:id,text:lbl}),type==='password'?h('div',{class:'sbpw'},[inp,h('button',{type:'button',class:'sbeye','aria-label':'Show password','aria-pressed':'false',onclick:function(e){var b=e.currentTarget,on=inp.type==='password';inp.type=on?'text':'password';b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Hide password':'Show password');b.textContent=on?'Hide':'Show'}},['Show'])]):inp]);wrap.inp=inp;return wrap}
-function openAuth(mode){closeAuth();mode=mode||'in';document.documentElement.classList.add('sbopen');
- ov=h('div',{class:'sbauth',role:'dialog','aria-modal':'true','aria-labelledby':'sbttl'});
- var card=h('div',{class:'sbcard'});
- var ip=null;try{ip=introPanel();ov.appendChild(ip)}catch(e){}
- ov.appendChild(h('div',{class:'sbside'},[card]));if(ip&&ip._foot)ov.appendChild(ip._foot);document.body.appendChild(ov);
- function draw(m){mode=m;card.textContent='';
-  var gob=h('div',{class:'sbgob','aria-hidden':'true'},[h('img',{src:G_IMG,alt:''})]);
-  card.appendChild(gob);
-  card.appendChild(h('h1',{id:'sbttl',class:'sbttl',text:m==='up'?'Make your Gobbo account':m==='reset'?'Reset your password':m==='new'?'Choose a new password':'Welcome back'}));
-  card.appendChild(h('p',{class:'sbslog',text:'Less chaos, more questing.'}));
-  var msg=h('p',{class:'sbmsg',role:'status','aria-live':'polite'});
-  var f=h('form',{class:'sbform',novalidate:'novalidate'});
-  var em=m!=='new'?field('Email','email','email','you@example.com'):null;
-  var pw=(m==='in'||m==='up'||m==='new')?field(m==='in'?'Password':'New password','password',m==='in'?'current-password':'new-password',m==='in'?'':'At least 8 characters'):null;
-  if(em)f.appendChild(em);if(pw)f.appendChild(pw);
-  var go=h('button',{type:'submit',class:'btn pri sbgo'},[m==='up'?'Create account':m==='reset'?'Send reset link':m==='new'?'Save new password':'Sign in']);
-  var agree=null;if(m==='up'){agree=h('input',{type:'checkbox',id:'sbagree'});var dl=function(k,t){return h('button',{type:'button',class:'sbtxtlink',onclick:function(e){e.preventDefault();docView(k)}},[t])};
-   f.appendChild(h('label',{class:'sbkeep sbagree',for:'sbagree'},[agree,h('span',{},['I’m '+GOBBO_MINAGE+' or over, I agree to the ',dl('terms','Terms'),', and I’m happy for Gobbo to store what I add, including anything about my health or wellbeing (see the ',dl('privacy','Privacy policy'),').'])]))}
-  var keep=null;if(m==='in'||m==='up'){keep=h('input',{type:'checkbox',id:'sbkeep'});keep.checked=keepOn();f.appendChild(h('label',{class:'sbkeep',for:'sbkeep'},[keep,h('span',{text:'Keep me signed in on this device'})]))}
-  f.appendChild(go);f.appendChild(msg);
-  function say(t,bad){msg.textContent=t;msg.classList.toggle('bad',!!bad)}
-  f.addEventListener('submit',async function(e){e.preventDefault();var email=em&&em.inp.value.trim(),pass=pw&&pw.inp.value;
-   if(em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){say('That email doesn’t look quite right.',1);em.inp.focus();return}
-   if(pw&&m!=='in'&&pass.length<8){say('Passwords need at least 8 characters.',1);pw.inp.focus();return}
-   if(pw&&m==='in'&&!pass){say('Pop your password in.',1);pw.inp.focus();return}
-   if(agree&&!agree.checked){say('Please tick the box to say you’re happy with the terms and privacy policy.',1);agree.focus();return}
-   if(agree){S.consent={terms:GOBBO_UPDATED,privacy:GOBBO_UPDATED,age:GOBBO_MINAGE,health:true,at:new Date().toISOString()};try{save()}catch(e){}}
-   if(keep){if(keep.checked)localStorage.removeItem(KEEP);else localStorage.setItem(KEEP,'0')}
-   go.disabled=true;say('One moment…');var back=location.origin+location.pathname,r;
-   try{
-    if(m==='in')r=await sb.auth.signInWithPassword({email:email,password:pass});
-    else if(m==='up'){r=await sb.auth.signUp({email:email,password:pass,options:{emailRedirectTo:back}});
-     if(!r.error&&r.data&&r.data.user&&Array.isArray(r.data.user.identities)&&r.data.user.identities.length===0){
-      var r2=await sb.auth.signInWithPassword({email:email,password:pass});
-      if(r2.error){go.disabled=false;say('You already have an account with that email. Tap “I already have an account” to sign in, or reset your password.',1);return}
-      r=r2;m='in'}}
-    else if(m==='reset')r=await sb.auth.resetPasswordForEmail(email,{redirectTo:back});
-    else r=await sb.auth.updateUser({password:pass});
-   }catch(err){r={error:err}}
-   go.disabled=false;
-   if(r.error){var t=String(r.error.message||'');say(/invalid login/i.test(t)?'That email and password don’t match. Try again, or reset your password.':/already registered/i.test(t)?'There’s already an account with that email. Try signing in.':/not confirmed/i.test(t)?'Please confirm your email first. The link is in your inbox.':/rate|seconds/i.test(t)?'Too many tries just now. Wait a minute and try again.':'Something went wrong: '+t,1);return}
-   if(m==='up'&&!(r.data&&r.data.session)){say('Nearly there! Check your email and tap the link to confirm your account.');return}
-   if(m==='reset'){say('If that email has an account, a reset link is on its way.');return}
-   if(m==='new'){say('Password saved.');setTimeout(closeAuth,700);return}
-  });
-  card.appendChild(f);
-  var links=h('div',{class:'sblinks'});
-  if(m==='in'){links.appendChild(h('button',{type:'button',class:'sblink',onclick:function(){draw('reset')}},['Forgot password?']));links.appendChild(h('button',{type:'button',class:'sblink',onclick:function(){draw('up')}},['New here? Create an account']))}
-  else if(m!=='new')links.appendChild(h('button',{type:'button',class:'sblink',onclick:function(){draw('in')}},['I already have an account']));
-  card.appendChild(links);
-  if(m!=='new')card.appendChild(h('button',{type:'button',class:'sbskip',onclick:function(){localStorage.setItem(LOCAL_ONLY,'1');closeAuth()}},['Not now, just use this device']));
-  card.appendChild(h('p',{class:'sbfine',text:'An account keeps your things safe and the same on every device.'}));
-  card.appendChild(h('p',{class:'sbfine sblegal'},['privacy','terms','cookies','contact'].map(function(k){return h('button',{type:'button',class:'sbtxtlink',onclick:function(){docView(k)}},[LEGAL[k].t])})));
-  setTimeout(function(){var i=card.querySelector('input');if(i&&!matchMedia('(pointer:coarse)').matches)i.focus()},60);
- }
- draw(mode);
-}
-window.gobboSignIn=openAuth;
-
-
-/* onboarding waits until we know whose data this is */
-var _welStart=welStart;
-function authUp(){return !!document.querySelector('.sbauth')}
-welStart=function(){if(authUp()||welWait){welWait=true;return}return _welStart.apply(this,arguments)};
-function welGo(){welWait=false;if(!(S.welcome>=6)&&!authUp())setTimeout(function(){if(!(S.welcome>=6)&&!authUp())_welStart()},300)}
-/* ---------- account sheet (replaces the old preview) ---------- */
-acctHub=function(){drawer('🧌 Your account',function(d,done,re){
- if(user){d.appendChild(h('p',{class:'sbacct'},[h('span',{text:'Signed in as '}),h('b',{text:user.email||''})]));
-  d.appendChild(h('p',{class:'empty',text:'Everything you change saves to your account and shows up on your other devices.'}));
-  d.appendChild(h('div',{class:'q'},[h('button',{type:'button',class:'btn sm',onclick:function(){done();openAuth('new')}},['Change password']),
-   h('button',{type:'button',class:'btn sm',onclick:function(){done();logOut()}},['Log out'])]))}
- else{d.appendChild(h('p',{class:'empty',text:'Make a free account to keep your Gobbo safe and the same on every device. What’s on this device comes with you.'}));
-  d.appendChild(h('div',{class:'q'},[h('button',{type:'button',class:'btn pri sm',onclick:function(){done();openAuth('up')}},['Create account']),h('button',{type:'button',class:'btn sm',onclick:function(){done();openAuth('in')}},['Sign in'])]))}
-})};
-
-
-async function logOut(force){clearTimeout(pushT);var ok=false;try{ok=await push()}catch(e){}
- if(!ok&&!force){drawer('🚪 Log out',function(d,done){d.appendChild(h('p',{text:'We couldn’t save your latest changes to your account just now, so logging out would lose them. Check your internet and try again.'}));d.appendChild(h('div',{class:'q'},[h('button',{type:'button',class:'btn pri sm',onclick:function(){done();logOut()}},['Try again']),h('button',{type:'button',class:'btn sm',onclick:function(){done();logOut(true)}},['Log out anyway'])]))});return}
- try{await sb.auth.signOut()}catch(e){}signedOut();
- try{localStorage.removeItem(KEY);localStorage.removeItem(OWNER);localStorage.removeItem(LOCAL_ONLY);localStorage.removeItem(BK_DAY)}catch(e){}
- location.reload()}
-window.gobboLogOut=logOut;
-acctBox=function(){var b=h('div',{class:'box acb'},[h('h2',{text:'👤 Account',style:'margin:0 0 6px'})]);
- if(user){b.appendChild(h('p',{class:'acmute'},[h('span',{text:'Logged in as '}),h('b',{text:user.email||''})]));
-  b.appendChild(h('div',{class:'q'},[h('button',{type:'button',class:'btn sm',onclick:function(){acctHub()}},['Account settings']),h('button',{type:'button',class:'btn sm',onclick:logOut},['Log out'])]))}
- else{b.appendChild(h('p',{class:'acmute',text:'You’re using Gobbo on this device only. Make a free account to keep everything safe and on all your devices.'}));
-  b.appendChild(h('div',{class:'q'},[h('button',{type:'button',class:'btn pri sm',onclick:function(){openAuth('up')}},['Create account']),h('button',{type:'button',class:'btn sm',onclick:function(){openAuth('in')}},['Log in'])]))}
- return b};
-
-/* ---------- policies, download and delete ---------- */
-function docView(k){var D=LEGAL[k];if(!D)return;var d=h('div',{class:'sbinfo sbdocw',role:'dialog','aria-modal':'true','aria-label':D.t});
- var tabs=h('div',{class:'sbdoctabs'},['privacy','terms','cookies','contact'].map(function(x){return h('button',{type:'button',class:'sbdoctab'+(x===k?' on':''),'aria-pressed':String(x===k),onclick:function(){d.remove();docView(x)}},[LEGAL[x].t])}));
- var body=h('div',{class:'sbdocbody'},[h('h2',{text:D.t})]);D.s.forEach(function(sec){body.appendChild(h('h3',{text:sec[0]}));sec[1].forEach(function(p){body.appendChild(h('p',{text:p}))})});
- var close=h('button',{type:'button',class:'btn sm sbdocx','aria-label':'Close'},['Close']);close.onclick=function(){d.remove()};
- var box=h('div',{class:'sbinfob sbdoc'},[h('div',{class:'sbdochead'},[tabs,close]),body]);d.appendChild(box);
- d.addEventListener('click',function(e){if(e.target===d)d.remove()});d.addEventListener('keydown',function(e){if(e.key==='Escape')d.remove()});document.body.appendChild(d);close.focus()}
-window.gobboDoc=docView;
-function downloadData(){try{var data=packState();data._exported=new Date().toISOString();data._account=user?user.email:null;var b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='gobbo-data-'+ymd(t0())+'.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},1000);setStatus('📦 Your data is downloading')}catch(e){setStatus('⚠️ Couldn’t download your data')}}
-async function deleteAll(){if(user){var r=await sb.rpc('delete_my_account');if(r.error)return false;try{await sb.auth.signOut()}catch(e){}signedOut()}
- try{localStorage.removeItem(KEY);localStorage.removeItem(OWNER);localStorage.removeItem(LOCAL_ONLY);localStorage.removeItem(BK_DAY);localStorage.removeItem(KEEP)}catch(e){}return true}
-function legalHub(){drawer('🔒 Privacy & your data',function(d,done){
- d.appendChild(h('p',{class:'empty',text:'Gobbo never sells your data, shows adverts or tracks you. Only you can see what you add.'}));
- var docs=h('div',{class:'q',style:'flex-wrap:wrap'});['privacy','terms','cookies','contact'].forEach(function(k){docs.appendChild(h('button',{type:'button',class:'btn sm',onclick:function(){docView(k)}},[LEGAL[k].t]))});d.appendChild(docs);
- d.appendChild(h('h3',{text:'📦 Download my data'}));d.appendChild(h('p',{class:'empty',text:'Get a copy of everything you’ve added to Gobbo, as a file you can keep.'}));
- d.appendChild(h('div',{class:'q'},[h('button',{type:'button',class:'btn sm',onclick:downloadData},['Download my data'])]));
- d.appendChild(h('h3',{text:user?'🗑️ Delete my account':'🗑️ Delete my Gobbo from this device'}));
- var zone=h('div');d.appendChild(zone);
- function step1(){zone.textContent='';zone.appendChild(h('p',{class:'empty',text:user?'This permanently deletes your account, everything in it and all its backups. It can’t be undone. You might like to download your data first.':'This permanently deletes everything Gobbo has saved on this device. It can’t be undone.'}));
-  zone.appendChild(h('div',{class:'q'},[h('button',{type:'button',class:'btn sm sbdanger',onclick:step2},[user?'Delete my account':'Delete everything'])]))}
- function step2(){zone.textContent='';zone.appendChild(h('p',{},[h('b',{text:'Are you sure? '}),h('span',{text:'Everything will be gone for good.'})]));var msg=h('p',{class:'empty',role:'status'});
-  var yes=h('button',{type:'button',class:'btn sm sbdanger',onclick:async function(){yes.disabled=true;msg.textContent='Deleting…';var ok=false;try{ok=await deleteAll()}catch(e){}if(!ok){yes.disabled=false;msg.textContent='Something went wrong and nothing was deleted. Please check your internet and try again, or email '+GOBBO_MAIL+'.';return}location.reload()}},['Yes, delete everything']);
-  zone.appendChild(h('div',{class:'q'},[h('button',{type:'button',class:'btn sm',onclick:step1},['No, keep it']),yes]));zone.appendChild(msg)}
- step1()})}
-window.gobboLegal=legalHub;
-/* ---------- start ---------- */
-sb.auth.onAuthStateChange(function(ev,session){
- if(ev==='PASSWORD_RECOVERY'){setTimeout(function(){openAuth('new')},50);return}
- if(session&&session.user){if(!user||user.id!==session.user.id)setTimeout(function(){signedIn(session.user)},0)}
- else if(ev==='SIGNED_OUT')signedOut();
-});
-sb.auth.getSession().then(function(r){var s=r.data&&r.data.session;
- if(s&&s.user)return;
- if(!keepOn()&&localStorage.getItem(OWNER)){try{localStorage.removeItem(KEY);localStorage.removeItem(OWNER);localStorage.removeItem(KEEP)}catch(e){}location.reload();return}
- if(/type=recovery/.test(location.hash))return;
- if(!localStorage.getItem(LOCAL_ONLY))openAuth(S.welcome?'in':'up');
-});
-})();
-
 /* ===== More for everyone, part 1: the wardrobe =====
    Outfits are cut from each companion's own body (R3CLO), and anything with a skirt, frill or hem is drawn from the same
    measurements (R3OVER), so every piece fits all four companions. */
@@ -9754,6 +9402,363 @@ cafe:['#FFF1DC',0,function(A){return A.lights(540,20,1000,30,60,['#FFD84D','#FF8
 balloons:['#DDF0FF',0,function(A){var b=function(x,y,s,c,d){return '<g class="il-bo"><path d="M'+(x-14*s)+' '+(y+52*s)+' L'+(x-26*s)+' '+(y+26*s)+' M'+(x+14*s)+' '+(y+52*s)+' L'+(x+26*s)+' '+(y+26*s)+'" stroke-width="2.5"/><path d="M'+x+' '+(y+36*s)+' C'+(x-60*s)+' '+(y+6*s)+' '+(x-46*s)+' '+(y-56*s)+' '+x+' '+(y-56*s)+' C'+(x+46*s)+' '+(y-56*s)+' '+(x+60*s)+' '+(y+6*s)+' '+x+' '+(y+36*s)+'z" fill="'+c+'"/><path d="M'+x+' '+(y+36*s)+' C'+(x-24*s)+' '+y+' '+(x-20*s)+' '+(y-50*s)+' '+x+' '+(y-56*s)+' C'+(x+20*s)+' '+(y-50*s)+' '+(x+24*s)+' '+y+' '+x+' '+(y+36*s)+'z" fill="'+d+'"/><rect x="'+(x-15*s)+'" y="'+(y+50*s)+'" width="'+30*s+'" height="'+20*s+'" rx="4" fill="#C98A4B"/></g>'};return A.cloud(520,90,.9)+A.cloud(880,60,.7)+b(640,170,1,'#FF8FB1','#fff')+b(790,120,1.25,'#B9A0DA','#FFE27A')+b(940,190,.9,'#9BD27E','#FFF6E2')+hill('M390 440 C450 438 470 370 500 370 Q620 336 760 356 Q880 326 1010 344 V440z','#CDEBA0')+hill(FR,'#B5E07A')+A.tree(560,404,.6,'#7BBE6A')+A.house(720,408,.6,'#FFF1D6','#E8605E')}],
 cosmos:['#2C2450',1,function(A){var o='';[[500,50],[600,150],[690,60],[860,40],[980,120],[560,260],[760,220],[930,280]].forEach(function(p,i){o+=i%2?A.dot(p[0],p[1],2.8,'#fff',i):A.star(p[0],p[1],.9,'#FFF3B0',i)});return o+'<ellipse cx="860" cy="150" rx="86" ry="20" fill="none" stroke-width="16" transform="rotate(-16 860 150)"/><circle cx="860" cy="150" r="46" fill="#FF8FB1"/><path d="M820 140 q40 16 82 -8 M822 166 q36 14 72 0" fill="none" stroke="#FFC6DC" stroke-width="6"/><path d="M778 174 A86 20 -16 0 0 942 126" fill="none" stroke="#FFD84D" stroke-width="9"/><circle cx="640" cy="230" r="22" fill="#8EC5E8"/>'+hill('M390 440 C450 438 480 366 520 362 Q680 330 800 356 Q900 336 1010 346 V440z','#6A4C9C')+'<ellipse cx="640" cy="386" rx="26" ry="7" fill="#553C80"/><ellipse cx="800" cy="394" rx="36" ry="9" fill="#553C80"/><ellipse cx="930" cy="378" rx="22" ry="6" fill="#553C80"/>'+hill('M-10 440 V416 Q300 402 1010 412 V440z','#4C3878')}]});
 [['rainbow','🌈','Over the rainbow',30],['rosegarden','🌹','Rose garden',35],['blossom','🌸','Blossom valley',35],['cafe','🧁','Pink café',35],['balloons','🎈','Balloon parade',40],['ballroom','🥁','Moonlit ballroom',45],['mermaid','🧜','Mermaid lagoon',45],['cosmos','🪐','Pink planet',45]].forEach(function(n){if(!PFSC.some(function(x){return x[0]===n[0]}))PFSC.push(n)});
+})();
+
+/* legal.js: GOBBO's UK policies (web build only). Plain-language, matched to what the app actually does. */
+var GOBBO_OWNER='the GOBBO team',GOBBO_ADDR='',GOBBO_MAIL='hello@gobbo.uk',GOBBO_UPDATED='23 December 2026',GOBBO_MINAGE=16;
+var LEGAL={
+privacy:{t:'Privacy policy',s:[
+['Who we are',['GOBBO (gobbo.uk) is a small independent app run from the UK. For the purposes of UK data protection law (the UK GDPR and the Data Protection Act 2018), we are the “controller” of your personal information.','Contact: '+GOBBO_MAIL+'.']],
+['The short version',['We only collect what Gobbo needs to work. We never sell your information, never show you adverts and never use tracking or analytics. Only you can see the things you add. You can download or delete everything at any time from Settings → Privacy & your data.']],
+['What we collect',['Your account: your email address and your password. Your password is never stored as you typed it; our provider stores only a secure scrambled version (a “hash”) that can’t be turned back into your password.',
+ 'The things you add: everything you put into Gobbo, for example your name or nickname, to-dos, habits, notes and brain dumps, calendar entries, birthdays, people and gift lists, money and budgeting entries, pet details, music lists, your profile picture, “About me” answers, your companion, rewards, decorations and your settings.',
+ 'Technical information: when you use the site, our hosting and database providers automatically record basic technical details such as your IP address, browser type and the time of your visit, to keep the service secure and working. We don’t use this to track you.',
+ 'Emails we send you: account emails only (confirming your email address and resetting your password). We don’t send marketing emails.']],
+['Information about your health',['Gobbo is designed with ADHD and neurodivergent people in mind, and some things you choose to add (for example how you’re feeling, which mode you’re using, or notes about your health) could count as health information, which the law treats as extra sensitive.','We only store this because you choose to add it, and we only use it to show it back to you. When you create an account, we ask for your explicit consent to this. You can withdraw that consent at any time by deleting the information or deleting your account.']],
+['Why we use it (our lawful bases)',['To provide Gobbo to you (contract): storing your account and the things you add, keeping them in sync across your devices, and sending account emails.',
+ 'Explicit consent: for any health-related information you choose to add.',
+ 'Legitimate interests: keeping the service secure, preventing misuse and fixing problems, using the technical information above.',
+ 'Legal obligation: if we are ever legally required to keep or share information.']],
+['If you don’t make an account',['If you choose “just use this device”, everything stays in your browser’s storage on that device and is never sent to us. Clearing your browser data will delete it, so we recommend making an account to keep it safe.']],
+['Who we share it with',['We never sell or rent your information. We use a small number of trusted service providers (“processors”) who handle it only on our instructions:',
+ 'Supabase: our database and login provider. Your account and Gobbo data are stored in their London (UK) data centre.',
+ 'Netlify: hosts the gobbo.uk website and handles technical logs of visits.',
+ 'Our email provider: sends account emails such as confirmations and password resets.',
+ 'Google Fonts: only if you use “print” or “save as PDF” in the Almanac, your browser downloads the fonts from Google, which sees your IP address.',
+ 'Some of these companies are based in the US or may access data from outside the UK. Where that happens, the transfer is protected by the legal safeguards UK law requires, such as the UK International Data Transfer Addendum or the UK–US Data Bridge.']],
+['How long we keep it',['We keep your account and Gobbo data for as long as you have an account. Gobbo also keeps up to 30 automatic backups of your data, so you can be helped if something goes wrong; these are deleted with your account.',
+ 'When you delete your account, your account, your data and your backups are deleted straight away. Copies may remain in our providers’ own security backups for a short time (usually no more than a few weeks) before being overwritten.',
+ 'If an account is unused for 3 years, we may email you and then delete it.']],
+['Keeping it safe',['Your data is encrypted while it travels (HTTPS) and when stored. Database rules make sure each person can only ever read and change their own data. Nobody at Gobbo looks at the things you add unless you ask us to help with a problem and give us permission.']],
+['Your rights',['Under UK law you have the right to: access a copy of your information; correct it; delete it; restrict or object to how we use it; take it with you (data portability); and withdraw consent at any time.',
+ 'You can do most of this yourself in Settings → Privacy & your data (download my data, delete my account). For anything else, email '+GOBBO_MAIL+'. We will reply within one month. We won’t charge you.']],
+['Complaints',['If you’re unhappy with how we’ve handled your information, please tell us first at '+GOBBO_MAIL+' with “Complaint” in the subject. We will acknowledge your complaint within 30 days, look into it and let you know the outcome without undue delay.',
+ 'You also have the right to complain to the Information Commissioner’s Office (ICO): ico.org.uk/make-a-complaint, or call 0303 123 1113.']],
+['Children',['Gobbo is for people aged '+GOBBO_MINAGE+' and over. We don’t knowingly hold accounts for anyone younger. If you think a child under '+GOBBO_MINAGE+' has made an account, email us and we will delete it.']],
+['Changes',['If we change this policy in a way that matters, we will tell you in the app before it takes effect. Last updated: '+GOBBO_UPDATED+'.']]]},
+terms:{t:'Terms of use',s:[
+['About these terms',['These terms are an agreement between you and GOBBO (“we”), a small independent app run from the UK (email: '+GOBBO_MAIL+'). By creating an account or using gobbo.uk you agree to them. Please also read our Privacy policy, which explains how we look after your information.']],
+['Who can use Gobbo',['You must be '+GOBBO_MINAGE+' or over. You must give a real email address you can access, and keep your password private. You’re responsible for what happens under your account, so let us know straight away if you think someone else has used it.']],
+['What Gobbo is (and isn’t)',['Gobbo is a free personal organiser with game-like features. It is not medical, mental-health, financial, legal or professional advice, and it is not a replacement for a doctor, therapist, financial adviser or emergency service. If you are in crisis or worried about your safety, contact your GP, call NHS 111, Samaritans on 116 123, or 999 in an emergency.',
+ 'Money features are for your own planning and tracking only. Gobbo doesn’t connect to your bank and can’t move or hold real money.']],
+['Coins, rewards and items',['Coins (doubloons), rewards, outfits, decorations and other in-app items are just for fun. They have no real-money value, can’t be bought, sold, exchanged or cashed out, and aren’t your property. There are no payments, loot boxes or in-app purchases.']],
+['Your content',['Everything you add to Gobbo stays yours. You give us permission to store it and show it back to you only so we can run the service. We don’t claim ownership of it and we don’t use it for anything else.']],
+['Fair use',['Please don’t misuse Gobbo: for example, don’t try to access other people’s accounts or data, break or overload the service, copy or reverse-engineer it, or use it for anything illegal. We may suspend or close accounts that do this, and we’ll tell you why unless the law stops us.']],
+['Our content',['The Gobbo name, logo, characters, illustrations and app design belong to us. You may use them only as part of using Gobbo.']],
+['Availability and changes',['We work hard to keep Gobbo running and your data safe, but we can’t promise it will always be available or free of errors. We recommend downloading a copy of your data from time to time (Settings → Privacy & your data). We may change or improve features, and if we ever need to close Gobbo we will give you at least 30 days’ notice so you can download your data.']],
+['Our responsibility to you',['Nothing in these terms limits your legal rights as a consumer, or our responsibility for death or personal injury caused by our negligence, or for fraud. Gobbo is provided free for personal, non-commercial use, and as far as the law allows we aren’t responsible for indirect losses or for decisions you make based on what you track in Gobbo.']],
+['Ending your account',['You can stop using Gobbo and delete your account at any time in Settings → Privacy & your data. This deletes your data permanently.']],
+['Changes to these terms',['If we make important changes, we will tell you in the app before they take effect. If you don’t agree, you can delete your account.']],
+['Law and contact',['These terms are governed by the law of England and Wales. If you live elsewhere in the UK you can also bring claims in your local courts. Questions or problems? Email '+GOBBO_MAIL+' and we’ll do our best to sort it out. Last updated: '+GOBBO_UPDATED+'.']]]},
+cookies:{t:'Cookies & storage',s:[
+['The short version',['Gobbo doesn’t use advertising, analytics or tracking cookies, so there’s nothing for you to accept or reject. We only store what’s strictly necessary for the app to work, which the law allows without asking.']],
+['What we store on your device',['Your Gobbo data (browser local storage): your things and settings, so the app works offline and loads quickly.',
+ 'Your sign-in (local storage, or session storage if you untick “Keep me signed in”): a secure token that keeps you logged in. Deleted when you log out.',
+ 'Small preferences: for example whether you chose “just use this device”, whether to keep you signed in, and the date of your last automatic backup.']],
+['Third parties',['We don’t let any third party place cookies through Gobbo. If you print or save an Almanac as a PDF, your browser fetches fonts from Google Fonts, which may see your IP address but doesn’t set cookies for this.']],
+['Managing storage',['Logging out removes your sign-in and your Gobbo data from that device (it stays safe in your account). You can also clear Gobbo’s storage in your browser settings, but if you don’t have an account this will permanently delete your things. Last updated: '+GOBBO_UPDATED+'.']]]},
+contact:{t:'Contact & complaints',s:[
+['Get in touch',['Questions, ideas, problems or data requests: email '+GOBBO_MAIL+'. A real person will reply, usually within a few days and always within one month for data requests.']],
+['Complaints',['Put “Complaint” in the subject line. We will acknowledge it within 30 days and tell you what we’re doing about it. If you’re unhappy with how we handle your personal information, you can also contact the ICO at ico.org.uk/make-a-complaint or 0303 123 1113.']],
+['Who runs Gobbo',['GOBBO is a small independent app made in the UK.']]]}};
+
+/* ===== Stage 12: real accounts (Supabase). Only active on Gobbo's own web address. ===== */
+(function(){
+var SB_URL='https://ivxvogbhsuughxptrkhf.supabase.co',SB_KEY='sb_publishable_VGiLvgtR1a2_7X8EL5zr4Q_nBCbyDta';
+var host=location.hostname||'';
+var ON=(location.protocol==='https:'&&!/claude|anthropic|usercontent/i.test(host))||/[?&]sb=1\b/.test(location.search);
+if(!ON||!window.supabase||!window.supabase.createClient)return;
+var KEEP='gobbo-keep';function keepOn(){return localStorage.getItem(KEEP)!=='0'}
+var authStore={getItem:function(k){var v=localStorage.getItem(k);return v!=null?v:sessionStorage.getItem(k)},
+ setItem:function(k,v){if(keepOn()){localStorage.setItem(k,v);sessionStorage.removeItem(k)}else{sessionStorage.setItem(k,v);localStorage.removeItem(k)}},
+ removeItem:function(k){localStorage.removeItem(k);sessionStorage.removeItem(k)}};
+var sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'gobbo-auth',storage:authStore}});
+var user=null,pushT=null,lastPushed='',chan=null,pending=null,LOCAL_ONLY='gobbo-local-only',BK_DAY='gobbo-backup-day',OWNER='gobbo-owner',ready=false,welWait=!localStorage.getItem('gobbo-local-only');
+window.gobboUser=function(){return user};
+window.__sb=sb;
+function stamp(){return S.ts||0}
+function packState(){var c=JSON.parse(JSON.stringify(S));delete c.cur;delete c.navOpen;return c}
+function applyRemote(d){try{var keepCur=S.cur;S=d;S.cur=keepCur;try{migrate2()}catch(e){}if(!PAL[S.palette]){S.palette='sorbet';S.accent=PAL.sorbet.accent}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}lastPushed=JSON.stringify(packState());theme();render();try{spot()}catch(e){}setStatus('☁️ Up to date')}catch(e){setStatus('⚠️ Couldn’t load your account')}}
+async function backup(reason,data){try{await sb.from('gobbo_backups').insert({user_id:user.id,data:data,reason:reason});var r=await sb.from('gobbo_backups').select('id').eq('user_id',user.id).order('created_at',{ascending:false}).range(30,200);if(r.data&&r.data.length)await sb.from('gobbo_backups').delete().in('id',r.data.map(function(x){return x.id}))}catch(e){}}
+async function push(){if(!user||!ready)return !user;var data=packState(),j=JSON.stringify(data);if(j===lastPushed)return true;setStatus('saving');
+ var r=await sb.from('gobbo_state').upsert({user_id:user.id,data:data,version:stamp(),updated_at:new Date().toISOString()});
+ if(r.error){setStatus('⚠️ Saved on this device. Will retry.');clearTimeout(pushT);pushT=setTimeout(push,15000);return false}
+ lastPushed=j;setStatus('☁️ Saved to your account');
+ var day=ymd(t0());if(localStorage.getItem(BK_DAY)!==user.id+day){localStorage.setItem(BK_DAY,user.id+day);backup('daily',data)}return true}
+var oCS=cloudSave;cloudSave=function(){if(!user)return oCS.apply(this,arguments);clearTimeout(pushT);pushT=setTimeout(push,1200)};
+function typing(){var a=document.activeElement;return a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'||a.isContentEditable)}
+function maybeApply(row){if(!row||!row.data)return;if((row.version||0)<=stamp())return;if(typing()||document.querySelector('#layer2 .drawer,#layer2 .gp')){pending=row;return}pending=null;applyRemote(row.data)}
+document.addEventListener('focusout',function(){if(pending)setTimeout(function(){if(pending&&!typing())maybeApply(pending)},400)});
+async function pull(){var r=await sb.from('gobbo_state').select('data,version').eq('user_id',user.id).maybeSingle();
+ if(r.error){setStatus('⚠️ Couldn’t reach your account. Working on this device.');return}
+ var mine=localStorage.getItem(OWNER)===user.id;ready=true;
+ if(!r.data){localStorage.setItem(OWNER,user.id);await push();await backup('first-sign-in',packState());return}
+ if(!mine){localStorage.setItem(OWNER,user.id);var rd=r.data.data||{};
+  if(!(rd.welcome>=6)&&S.welcome>=6){await backup('replaced-empty-account',rd);lastPushed='';await push();return}
+  if(S.welcome>=6)await backup('device-data-before-sign-in',packState());applyRemote(r.data.data);return}
+ if((r.data.version||0)>stamp()){await backup('before-sync-from-cloud',packState());applyRemote(r.data.data)}
+ else if((r.data.version||0)<stamp())await push();
+ else lastPushed=JSON.stringify(r.data.data)}
+function listen(){if(chan)sb.removeChannel(chan);chan=sb.channel('gobbo-'+user.id).on('postgres_changes',{event:'*',schema:'public',table:'gobbo_state',filter:'user_id=eq.'+user.id},function(p){maybeApply(p.new)}).subscribe()}
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&user)pull().catch(function(){})});
+async function signedIn(u){user=u;ready=false;welWait=true;closeAuth(true);try{await pull()}catch(e){}ready=true;listen();render();welGo()}
+function signedOut(){user=null;if(chan){sb.removeChannel(chan);chan=null}}
+
+
+/* ---------- desktop welcome: what Gobbo is ---------- */
+function ico(k,cls){return h('img',{class:cls||'sbico',src:gIcoUrl(k),alt:'',draggable:'false'})}
+function buddy(k){var el;try{el=chDraw(k,function(){_wOver={};try{return goblin('',null,'happy',110)}finally{_wOver=null}})}catch(e){el=null}
+ var c=(typeof CH!=='undefined'&&CH[k])||{n:k};
+ return h('div',{class:'sbbud sbb-'+k},[h('div',{class:'sbbfig','aria-hidden':'true'},[el||h('img',{src:G_IMG,alt:''})]),h('span',{class:'sbbname',text:c.n||k})])}
+function kingdomSVG(){var K='#371717',o=[];
+ function P(d,f,w){o.push('<path d="'+d+'" fill="'+(f||'none')+'" stroke="'+K+'" stroke-width="'+(w||3.5)+'" stroke-linejoin="round" stroke-linecap="round"/>')}
+ function SH(d,op){o.push('<path d="'+d+'" fill="'+K+'" opacity="'+(op||.1)+'"/>')}
+ function HL(d){o.push('<path d="'+d+'" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".75"/>')}
+ function R(x,y,w,hh,f,rx){o.push('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+hh+'" rx="'+(rx||0)+'" fill="'+f+'" stroke="'+K+'" stroke-width="3.5"/>')}
+ function C(x,y,r,f,w){o.push('<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+K+'" stroke-width="'+(w==null?3.5:w)+'"/>')}
+ function win(x,y,w,hh){R(x,y,w,hh,'#FFE27A',w/2);P('M'+(x+w/2)+' '+(y+4)+' V'+(y+hh)+' M'+x+' '+(y+hh*.55)+' H'+(x+w),null,2.2);SH('M'+(x+w/2)+' '+(y+2)+' A'+(w/2)+' '+(w/2)+' 0 0 1 '+(x+w)+' '+(y+w/2)+' V'+(y+hh)+' H'+(x+w/2)+'Z',.08)}
+ function shadow(x,y,w){o.push('<ellipse cx="'+x+'" cy="'+y+'" rx="'+w+'" ry="'+(w*.18)+'" fill="'+K+'" opacity=".12"/>')}
+ function bricks(x,y,w,hh){var s='';for(var r=0;r<hh/22-1;r++){var yy=y+14+r*22,off=(r%2)*14;s+='M'+(x+8+off)+' '+yy+' h12 ';if(w>50)s+='M'+(x+w-30+off/2)+' '+(yy+6)+' h10 '}P(s,null,2)}
+ function tower(x,base,w,hgt,body,roof,flag,win2){var y=base-hgt;shadow(x+w/2,base,w*.8);R(x,y,w,hgt,body);SH('M'+(x+w*.68)+' '+(y+2)+' H'+(x+w-2)+' V'+(base-2)+' H'+(x+w*.68)+'Z');bricks(x,y+20,w,hgt-30);
+  P('M'+(x-10)+' '+y+' L'+(x+w/2)+' '+(y-w*1.2)+' L'+(x+w+10)+' '+y+'Z',roof);SH('M'+(x+w/2)+' '+(y-w*1.2+4)+' L'+(x+w+7)+' '+(y-2)+' H'+(x+w/2)+'Z',.12);HL('M'+(x+w/2-6)+' '+(y-w*1.2+16)+' L'+(x+4)+' '+(y-8));
+  P('M'+(x+w*.2)+' '+(y-w*.35)+' l'+(w*.15)+' 0 M'+(x+w*.45)+' '+(y-w*.7)+' l'+(w*.12)+' 0 M'+(x+w*.55)+' '+(y-w*.3)+' l'+(w*.18)+' 0',null,2);
+  P('M'+(x+w/2)+' '+(y-w*1.2)+' V'+(y-w*1.2-40),null,3);o.push('<path class="sbflag" d="M'+(x+w/2)+' '+(y-w*1.2-40)+' l30 9 l-30 9z" fill="'+flag+'" stroke="'+K+'" stroke-width="3" stroke-linejoin="round"/>');
+  for(var i=0;i<(win2||1);i++)win(x+w/2-10,y+26+i*58,20,30)}
+ function house(x,base,w,hgt,body,roof){shadow(x+w/2,base,w*.75);R(x+w*.62,base-hgt-w*.55,10,26,'#C9B8EE');R(x,base-hgt,w,hgt,body);SH('M'+(x+w*.7)+' '+(base-hgt+2)+' H'+(x+w-2)+' V'+(base-2)+' H'+(x+w*.7)+'Z');
+  P('M'+(x-12)+' '+(base-hgt)+' L'+(x+w/2)+' '+(base-hgt-w*.7)+' L'+(x+w+12)+' '+(base-hgt)+'Z',roof);SH('M'+(x+w/2)+' '+(base-hgt-w*.7+4)+' L'+(x+w+8)+' '+(base-hgt-2)+' H'+(x+w/2)+'Z',.12);HL('M'+(x+w/2-6)+' '+(base-hgt-w*.7+12)+' L'+(x-2)+' '+(base-hgt-6));
+  R(x+w/2-10,base-30,20,30,'#A8714C',10);P('M'+(x+w/2)+' '+(base-28)+' V'+base,null,1.8);C(x+w/2+5,base-14,1.8,K,0);win(x+7,base-hgt+12,16,18)}
+ function shroom(x,base,s,cap){o.push('<g transform="translate('+x+' '+base+') scale('+s+')">');shadow(0,0,40);R(-18,-62,36,62,'#FFF3DC',10);SH('M6 -60 H16 V-4 H6Z');R(-8,-32,16,32,'#A8714C',8);win(-24,-56,12,14);P('M-58 -58 Q0 -130 58 -58Z',cap);SH('M0 -94 Q40 -90 55 -60 H0Z',.12);HL('M-40 -68 Q-30 -94 -6 -102');o.push('<circle cx="-24" cy="-80" r="8" fill="#fff" stroke="'+K+'" stroke-width="2"/><circle cx="16" cy="-90" r="6" fill="#fff" stroke="'+K+'" stroke-width="2"/><circle cx="36" cy="-70" r="5" fill="#fff" stroke="'+K+'" stroke-width="2"/></g>')}
+ function tree(x,base,s,f){o.push('<g transform="translate('+x+' '+base+') scale('+s+')">');shadow(0,0,36);R(-7,-44,14,44,'#A8714C');P('M0 -170 L50 -44 L-50 -44Z',f||'#6FBF73');P('M0 -170 L30 -120 L-30 -120Z',f||'#6FBF73');SH('M0 -166 L48 -46 L0 -46Z',.12);P('M-26 -80 l10 6 M14 -100 l10 6 M-8 -130 l8 5',null,2.5);o.push('</g>')}
+ function round(x,base,s){o.push('<g transform="translate('+x+' '+base+') scale('+s+')">');shadow(0,0,40);R(-6,-36,12,36,'#A8714C');C(0,-70,42,'#8FCB6E');SH('M0 -112 A42 42 0 0 1 0 -28 A30 42 0 0 0 0 -112Z',.12);HL('M-28 -86 A30 30 0 0 1 -10 -104');[[-14,-62,'#F07A8C'],[14,-80,'#F07A8C'],[18,-50,'#F07A8C']].forEach(function(a){C(a[0],a[1],5,a[2],2)});o.push('</g>')}
+ function cloud(x,y,s){o.push('<path class="sbcloud" d="M'+x+' '+y+' h'+(140*s)+' a'+(24*s)+' '+(24*s)+' 0 0 0 -10 -42 a'+(32*s)+' '+(32*s)+' 0 0 0 -56 -20 a'+(38*s)+' '+(38*s)+' 0 0 0 -66 20 a'+(24*s)+' '+(24*s)+' 0 0 0 -8 42z" fill="#fff" stroke="'+K+'" stroke-width="3.5"/>')}
+ // sky
+ o.push('<rect width="1600" height="900" fill="#F6EFFF"/>');
+ o.push('<circle cx="1440" cy="250" r="78" fill="#FFF3B0" opacity=".7"/>');C(1440,250,52,'#FFE27A');HL('M1405 235 A38 38 0 0 1 1425 212');
+ o.push('<g fill="#FFD84D" stroke="'+K+'" stroke-width="3">');[[150,250],[420,230],[700,250],[1090,240],[1560,330],[60,330],[900,200]].forEach(function(p){o.push('<path d="M'+p[0]+' '+(p[1]-14)+' l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z"/>')});o.push('</g>');
+ cloud(160,300,.8);cloud(700,250,.7);cloud(1180,260,.8);cloud(1500,350,.6);
+ // balloon + dragon + birds
+ o.push('<g class="sbballoon"><g transform="translate(0 70)">');P('M260 330 Q215 260 260 220 Q305 260 260 330Z','#F0AFD2');P('M232 250 H288',null,3);P('M246 330 L252 352 M274 330 L268 352',null,3);R(248,350,24,18,'#C58A5A',3);o.push('</g></g>');
+ o.push('<g class="sbdragon"><g transform="translate(1230 330) scale(.95)">');
+  P('M-58 18 q-30 6 -46 -10 q12 4 20 -6 q10 14 30 6z','#8FCB6E');
+  P('M-10 -6 q-30 -58 -70 -46 q14 10 8 22 q16 -4 22 10 q16 -6 24 10z','#C5F400');P('M-48 -48 l12 34 M-30 -40 l10 30',null,2);
+  o.push('<ellipse cx="-10" cy="12" rx="52" ry="30" fill="#8FCB6E" stroke="'+K+'" stroke-width="3.5"/>');P('M-44 22 q34 22 68 4','#E7F7C6',2.5);P('M-34 28 l4 -6 M-18 32 l3 -7 M-2 32 l2 -7 M12 28 l1 -7',null,2);
+  P('M-30 -16 l6 -12 l6 10 M-14 -20 l6 -12 l6 12 M2 -18 l6 -10 l4 12','#F0AFD2',2.5);
+  C(42,-14,26,'#8FCB6E');P('M58 -6 q22 -2 24 10 q-4 10 -26 6','#8FCB6E');C(74,2,2,K,0);P('M34 -38 l-4 -16 l12 10 M50 -36 l4 -16 l6 14','#FFD84D',2.5);
+  C(46,-18,6,K,0);o.push('<circle cx="48" cy="-20" r="2" fill="#fff"/>');o.push('<ellipse cx="34" cy="-4" rx="6" ry="3.5" fill="#F0AFD2" opacity=".8"/>');P('M60 8 q6 4 12 0',null,2);
+  P('M-24 38 v10 h10 v-10 M14 38 v10 h10 v-10','#8FCB6E',2.5);
+  P('M-100 8 q-12 -12 -2 -22 q6 10 14 8','#F0AFD2',2.5);
+  o.push('</g></g>');
+ P('M560 250 q10 -10 20 0 q10 -10 20 0',null,3.5);P('M610 280 q8 -8 16 0 q8 -8 16 0',null,3.5);P('M1000 300 q8 -8 16 0 q8 -8 16 0',null,3.5);
+ // back range for depth
+ P('M0 560 L0 400 L90 330 L200 380 L320 250 L470 360 L600 280 L720 330 L860 200 L990 300 L1130 240 L1260 350 L1400 260 L1520 330 L1600 290 L1600 560Z','#E2D6F7',3);
+ // far mountains
+ P('M0 620 L0 470 L140 360 L260 450 L400 300 L540 430 L660 340 L800 250 L940 350 L1060 300 L1200 420 L1330 320 L1460 410 L1600 330 L1600 620Z','#CDB8EE');
+ [[140,360,260,450],[400,300,540,430],[800,250,940,350],[1060,300,1200,420],[1330,320,1460,410],[660,340,800,250]].forEach(function(m){if(m[2]<m[0])return;SH('M'+m[0]+' '+m[1]+' L'+m[2]+' '+m[3]+' L'+(m[2]-30)+' 620 L'+(m[0]+10)+' 620Z',.09)});
+ P('M360 336 L400 300 L440 336 L420 330 L400 346 L380 330Z','#fff',3);P('M760 284 L800 250 L840 284 L820 278 L800 294 L780 278Z','#fff',3);P('M1290 354 L1330 320 L1370 354 L1350 348 L1330 362 L1310 348Z','#fff',3);
+ // castle on the hill at the back (centre)
+ P('M560 640 Q800 470 1040 640Z','#B7DE95');
+ R(690,470,220,120,'#EDE3FA');P('M690 470 v-20 h24 v20 h22 v-20 h24 v20 h22 v-20 h24 v20 h22 v-20 h24 v20 h22 v-20 h24 v20 h12','#EDE3FA');bricks(690,480,220,100);SH('M860 472 H908 V588 H860Z');win(712,500,18,26);win(870,500,18,26);P('M770 590 v-58 a30 30 0 0 1 60 0 v58z','#A8714C');P('M785 590 v-62 M800 590 v-66 M815 590 v-62',null,2);P('M770 548 h60',null,2);
+ tower(640,590,60,230,'#EDE3FA','#B48BE0','#C5F400',2);tower(762,470,76,170,'#EDE3FA','#F0AFD2','#FFD84D',2);tower(900,590,60,250,'#EDE3FA','#B48BE0','#F0AFD2',2);
+ // bunting
+ P('M640 400 Q770 440 900 380',null,3);[0,1,2,3,4,5].forEach(function(i){var x=660+i*40,y=405+Math.sin(i/5*3.14)*20+ (i<3?i*3:0);o.push('<path d="M'+x+' '+y+' l10 18 l10 -18z" fill="'+['#C5F400','#F0AFD2','#FFD84D','#9FD8F0','#B48BE0','#C5F400'][i]+'" stroke="'+K+'" stroke-width="2.5"/>')});
+ // floating island with a little tower
+ o.push('<g class="sbballoon" style="animation-delay:-3s"><g transform="translate(0 130)">');P('M470 200 h120 q-20 40 -60 50 q-40 -10 -60 -50z','#B7DE95',4);P('M478 200 q52 -14 104 0','#8FCB6E',4);R(515,150,30,50,'#FFF3DC');P('M509 150 L530 118 L551 150Z','#F07A8C',4);R(524,168,12,16,'#FFD84D',6);o.push('</g></g>');
+ // side hills with towns
+ P('M-20 660 Q180 520 420 640Z','#B7DE95');P('M1180 640 Q1420 510 1620 650Z','#B7DE95');
+ shroom(265,612,.8,'#B48BE0');house(110,620,56,52,'#E7F7C6','#B48BE0');
+ round(1455,604,.9);tree(1490,600,.6,'#5FAE6A');house(1380,604,54,52,'#FFF3DC','#F07A8C');
+ // middle ground
+ P('M0 900 L0 640 Q200 580 420 630 Q620 680 800 650 Q1000 610 1200 640 Q1420 670 1600 610 L1600 900Z','#9ED37E');
+ // river and bridge
+ P('M330 900 Q360 780 470 720 Q560 680 640 660','#9FD8F0',5);P('M470 900 Q480 800 560 740 Q620 700 700 670','#9FD8F0',0);
+ // windmill (left)
+ R(150,470,60,140,'#FFF3DC');P('M140 470 L180 420 L220 470Z','#F07A8C');o.push('<g class="sbmill" style="transform-origin:180px 450px">');P('M180 450 L120 390 L132 378 Z M180 450 L240 390 L252 402Z M180 450 L240 510 L228 522Z M180 450 L120 510 L108 498Z','#fff',4);o.push('</g>');C(180,450,8,'#8C5A3C',4);
+ // houses and shrooms left
+ house(40,650,70,70,'#FFF3DC','#B48BE0');house(250,640,60,60,'#E7F7C6','#F07A8C');shroom(120,700,.9,'#F07A8C');shroom(380,690,.7,'#B48BE0');
+ tree(20,720,.9);round(330,680,.9);
+ // wizard tower right
+ R(1300,430,70,210,'#B6C8F2');P('M1288 430 L1335 330 L1382 430Z','#4C4C9E');o.push('<g fill="#FFD84D">');o.push('<circle cx="1325" cy="390" r="5"/><circle cx="1345" cy="370" r="4"/><circle cx="1335" cy="405" r="3"/></g>');R(1326,470,18,28,'#FFD84D',9);R(1326,540,18,28,'#FFD84D',9);
+ house(1170,650,70,60,'#FFF3DC','#6FBF73');house(1440,640,80,70,'#FCE1EC','#B48BE0');shroom(1110,690,.8,'#F07A8C');shroom(1540,700,.9,'#F07A8C');
+ tree(1240,660,.8);round(1410,690,.95);
+ // foreground meadow flowers
+ o.push('<g stroke="'+K+'" stroke-width="2.5">');[[90,800,'#F0AFD2'],[260,840,'#FFD84D'],[1330,820,'#F0AFD2'],[1490,850,'#FFD84D'],[1420,780,'#fff'],[180,760,'#fff']].forEach(function(f){o.push('<circle cx="'+f[0]+'" cy="'+f[1]+'" r="9" fill="'+f[2]+'"/><circle cx="'+f[0]+'" cy="'+f[1]+'" r="3" fill="#FFD84D"/>')});o.push('</g>');
+ return '<svg class="sbkingdom" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'+o.join('')+'</svg>'}
+
+function introPanel(){
+ var logo=null;try{logo=h('img',{class:'sblogo',src:LOGOS.black,alt:'GOBBO'})}catch(e){logo=h('b',{class:'sblogo',text:'GOBBO'})}
+ var bg=h('div',{class:'sbbg'});bg.innerHTML=kingdomSVG();
+ var K='#371717';
+ function hy(x){var t=Math.min(1,Math.abs((x-.5)/.68));return 1-Math.pow(1-Math.pow(t,2.1),.55)}
+ var pts=[];for(var i=0;i<=100;i++){var x=i/100;pts.push((x*1000).toFixed(1)+' '+(hy(x)*1000).toFixed(1))}
+ var hill=h('div',{class:'sbbighill','aria-hidden':'true'});
+ hill.innerHTML='<svg viewBox="0 0 1000 1000" preserveAspectRatio="none"><path d="M0 1010 L'+pts.join(' L')+' L1000 1010Z" fill="#C5F400" stroke="#371717" stroke-width="6" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><path d="M'+pts.slice(18,83).map(function(p){var a=p.split(' ');return a[0]+' '+(+a[1]+26)}).join(' L')+'" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="10" vector-effect="non-scaling-stroke" stroke-linecap="round"/>'+[[.42,'#B6E600'],[.7,'#A9D800']].map(function(b){var q=[];for(var i=0;i<=100;i++){var x=i/100;q.push((x*1000)+' '+((hy(x)+(1-hy(x))*b[0]+ Math.sin(i/6)*.012)*1000).toFixed(1))}return '<path d="M0 1010 L'+q.join(' L')+' L1000 1010Z" fill="'+b[1]+'"/>'}).join('')+'</svg>';
+ (function(){var K='#371717',F=['#F0AFD2','#FFD84D','#fff','#9FD8F0','#B48BE0','#F07A8C'];
+  function flower(c){return '<svg viewBox="-20 -20 40 52"><path d="M0 8 V30" stroke="'+K+'" stroke-width="3"/><path d="M0 22 q-10 -2 -12 -10 q8 0 12 8z" fill="#6FBF73" stroke="'+K+'" stroke-width="2.5"/>'+[0,72,144,216,288].map(function(a){var r=a*Math.PI/180;return '<circle cx="'+(Math.cos(r)*8).toFixed(1)+'" cy="'+(Math.sin(r)*8).toFixed(1)+'" r="7" fill="'+c+'" stroke="'+K+'" stroke-width="2.5"/>'}).join('')+'<circle r="5" fill="#FFD84D" stroke="'+K+'" stroke-width="2.5"/></svg>'}
+  function tuft(){return '<svg viewBox="0 0 40 24"><path d="M4 24 Q8 8 12 2 Q13 14 18 24 Q20 6 26 0 Q25 14 26 24 Q30 10 36 6 Q33 16 34 24" fill="#9BDB2E" stroke="'+K+'" stroke-width="2.5" stroke-linejoin="round"/></svg>'}
+  function mush(c){return '<svg viewBox="-24 -30 48 46"><rect x="-7" y="-6" width="14" height="20" rx="6" fill="#FFF3DC" stroke="'+K+'" stroke-width="2.5"/><path d="M-20 -4 Q0 -40 20 -4Z" fill="'+c+'" stroke="'+K+'" stroke-width="2.5"/><circle cx="-6" cy="-14" r="3" fill="#fff"/><circle cx="6" cy="-10" r="2.5" fill="#fff"/></svg>'}
+  function bushy(){return '<svg viewBox="0 0 120 70"><ellipse cx="60" cy="66" rx="52" ry="6" fill="'+K+'" opacity=".12"/><path d="M8 66 c-6 -26 14 -40 30 -34 c4 -22 36 -28 46 -8 c18 -8 34 10 28 26 c6 6 4 14 0 16z" fill="#8FCB6E" stroke="'+K+'" stroke-width="3" stroke-linejoin="round"/><path d="M70 30 c16 -4 30 8 28 24 L70 66z" fill="'+K+'" opacity=".1"/><path d="M26 44 q4 -8 12 -8 M56 32 q6 -6 14 -4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>'+[[30,50],[64,40],[90,52]].map(function(p,i){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5" fill="'+F[i*2]+'" stroke="'+K+'" stroke-width="2"/>'}).join('')+'</svg>'}
+  function stone(){return '<svg viewBox="0 0 60 30"><ellipse cx="30" cy="24" rx="26" ry="6" fill="'+K+'" opacity=".1"/><path d="M6 22 q0 -16 22 -16 q24 0 26 14 q-2 6 -24 6 q-22 0 -24 -4z" fill="#E7DFF2" stroke="'+K+'" stroke-width="2.5"/><path d="M34 8 q14 2 18 12 q-8 4 -18 4z" fill="'+K+'" opacity=".1"/><path d="M14 14 q6 -5 12 -5" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>'}
+  var spots=[[20,55,'f',0],[23,80,'f',3],[18,92,'m','#F07A8C'],[25,96,'t'],
+             [80,55,'f',4],[77,80,'f',1],[82,92,'m','#B48BE0'],[75,96,'t'],
+             [40,96,'f',2],[60,95,'f',5],[50,97,'s']];
+  var g=h('div',{class:'sbmeadow','aria-hidden':'true'});
+  var cl=[];spots.forEach(function(s,k){cl.push(s);if(s[2]=='f'){cl.push([s[0]+1.6,s[1]+3,'f',(s[3]+2)%6]);cl.push([s[0]-1.4,s[1]+4.5,'t'])}});spots=cl.concat([[13,88,'b'],[87,88,'b']]);
+  spots.forEach(function(s,k){var d=h('div',{class:'sbm sbm'+s[2],style:'left:'+s[0]+'%;top:'+s[1]+'%;--d:'+(k%5*.4)+'s'});d.innerHTML=s[2]=='f'?flower(F[s[3]]):s[2]=='t'?tuft():s[2]=='b'?bushy():s[2]=='s'?stone():mush(s[3]);g.appendChild(d)});
+  hill.appendChild(g)})();
+
+ var crew=h('div',{class:'sbcrew2','aria-hidden':'true'});
+ [['moth','happy'],['wick','happy'],['gobbo','happy'],['cricket','happy']].forEach(function(c,i){var el;try{el=chDraw(c[0],function(){_wOver={};try{return goblin('',null,c[1],160)}finally{_wOver=null}})}catch(e){el=h('img',{src:G_IMG,alt:''})}var cx=[.3,.42,.58,.7][i];crew.appendChild(h('div',{class:'sbpk p'+i,'data-x':cx,style:'--hy:'+hy(cx).toFixed(4)},[el]))});
+ function tilt(){var W=innerWidth,hh=hill.getBoundingClientRect().height||innerHeight*.6;crew.querySelectorAll('.sbpk').forEach(function(p){var x=+p.dataset.x,dy=(hy(x+.01)-hy(x-.01))*hh,dx=.02*W;p.style.setProperty('--tilt',(Math.atan2(dy,dx)*180/Math.PI*1.4).toFixed(1)+'deg')})}
+ setTimeout(tilt,0);addEventListener('resize',tilt);
+ function feat(k,t,d,c){return h('div',{class:'sbsign '+c},[h('span',{class:'sbfi','aria-hidden':'true'},[ico(k)]),h('div',{},[h('b',{text:t}),h('span',{text:d})])])}
+ var left=h('div',{class:'sbcol sbcolL'},[
+  h('div',{class:'sbscroll'},[h('b',{class:'sbsct',text:'A gamified life organiser'}),h('p',{text:'Gobbo is a cosy, game-like organiser made for ADHD and neurodivergent brains, and anyone who finds everyday life a bit much. Get things done, earn rewards, and never get guilt-tripped.'})]),
+  feat('checkbox','To-dos & daily planning','Break big jobs into tiny steps and pick 3 main things a day.','c0'),
+  feat('ledger','Money & budgeting','Budgets, bills, spending and paying off debt, made friendly.','c2'),
+  feat('calendar','Calendar & important dates','Birthdays, gift lists and reminders in one place.','c3')]);
+ var right=h('div',{class:'sbcol sbcolR'},[
+  feat('seedling','Habits & routines','Build gentle habits, with streaks that never shame you.','c4'),
+  feat('potion','Modes for how you feel','Focus, Brain Fog and Stuck modes reshape the app to fit your day.','c1'),
+  feat('coins','Rewards that feel like a game','Earn coins for getting things done, dress up your companion and decorate their home.','c5'),
+  feat('thought','Notes & brain dumps','Catch stray thoughts before they wander off.','c6')]);
+ function info(t){var d=h('div',{class:'sbinfo',role:'dialog','aria-modal':'true','aria-label':t[0]});var box=h('div',{class:'sbinfob'},[h('b',{class:'sbinfot',text:t[0]}),h('p',{text:t[1]}),h('button',{type:'button',class:'btn sm',onclick:function(){d.remove()}},['Close'])]);d.appendChild(box);d.addEventListener('click',function(e){if(e.target===d)d.remove()});d.addEventListener('keydown',function(e){if(e.key==='Escape')d.remove()});document.body.appendChild(d);box.querySelector('button').focus()}
+ var foot=h('footer',{class:'sbfoot'},[h('span',{text:'© '+new Date().getFullYear()+' Gobbo'})].concat(['privacy','terms','cookies','contact'].map(function(k){return h('button',{type:'button',class:'sbflink',onclick:function(){docView(k)}},[{privacy:'Privacy',terms:'Terms',cookies:'Cookies',contact:'Contact'}[k]])})));
+ var wrap=h('section',{class:'sbintro','aria-label':'What Gobbo is'},[bg,h('div',{class:'sbtop'},[h('div',{class:'sbtoprow'},[h('img',{class:'sbg',src:G_IMG,alt:''}),logo]),h('p',{class:'sbhero',role:'heading','aria-level':'2',text:'Less chaos, more questing.'})]),left,right,crew,hill]);
+ wrap._foot=foot;
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  var raf=0;document.addEventListener('pointermove',function(e){if(!document.body.contains(wrap)||document.documentElement.classList.contains('calm'))return;if(raf)return;raf=requestAnimationFrame(function(){raf=0;
+   wrap.querySelectorAll('.sbpk').forEach(function(p){var r=p.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2);p.style.setProperty('--lean',Math.max(-8,Math.min(8,dx/45)).toFixed(1)+'deg')})})},{passive:true})}
+ return wrap}
+/* ---------- welcome / sign-in screen ---------- */
+var ov=null;
+function closeAuth(fromSignIn){if(ov){ov.remove();ov=null}document.documentElement.classList.remove('sbopen');if(!fromSignIn&&!user&&welWait)welGo()}
+function field(lbl,type,ac,ph){var id='sbf'+Math.random().toString(36).slice(2,7);var inp=h('input',{id:id,class:'f sbin',type:type,autocomplete:ac,placeholder:ph||'',required:'required'});var wrap=h('div',{class:'sbfield'},[h('label',{for:id,text:lbl}),type==='password'?h('div',{class:'sbpw'},[inp,h('button',{type:'button',class:'sbeye','aria-label':'Show password','aria-pressed':'false',onclick:function(e){var b=e.currentTarget,on=inp.type==='password';inp.type=on?'text':'password';b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Hide password':'Show password');b.textContent=on?'Hide':'Show'}},['Show'])]):inp]);wrap.inp=inp;return wrap}
+function openAuth(mode){closeAuth();mode=mode||'in';document.documentElement.classList.add('sbopen');
+ ov=h('div',{class:'sbauth',role:'dialog','aria-modal':'true','aria-labelledby':'sbttl'});
+ var card=h('div',{class:'sbcard'});
+ var ip=null;try{ip=introPanel();ov.appendChild(ip)}catch(e){}
+ ov.appendChild(h('div',{class:'sbside'},[card]));if(ip&&ip._foot)ov.appendChild(ip._foot);document.body.appendChild(ov);
+ function draw(m){mode=m;card.textContent='';
+  var gob=h('div',{class:'sbgob','aria-hidden':'true'},[h('img',{src:G_IMG,alt:''})]);
+  card.appendChild(gob);
+  card.appendChild(h('h1',{id:'sbttl',class:'sbttl',text:m==='up'?'Make your Gobbo account':m==='reset'?'Reset your password':m==='new'?'Choose a new password':'Welcome back'}));
+  card.appendChild(h('p',{class:'sbslog',text:'Less chaos, more questing.'}));
+  var msg=h('p',{class:'sbmsg',role:'status','aria-live':'polite'});
+  var f=h('form',{class:'sbform',novalidate:'novalidate'});
+  var em=m!=='new'?field('Email','email','email','you@example.com'):null;
+  var pw=(m==='in'||m==='up'||m==='new')?field(m==='in'?'Password':'New password','password',m==='in'?'current-password':'new-password',m==='in'?'':'At least 8 characters'):null;
+  if(em)f.appendChild(em);if(pw)f.appendChild(pw);
+  var go=h('button',{type:'submit',class:'btn pri sbgo'},[m==='up'?'Create account':m==='reset'?'Send reset link':m==='new'?'Save new password':'Sign in']);
+  var agree=null;if(m==='up'){agree=h('input',{type:'checkbox',id:'sbagree'});var dl=function(k,t){return h('button',{type:'button',class:'sbtxtlink',onclick:function(e){e.preventDefault();docView(k)}},[t])};
+   f.appendChild(h('label',{class:'sbkeep sbagree',for:'sbagree'},[agree,h('span',{},['I’m '+GOBBO_MINAGE+' or over, I agree to the ',dl('terms','Terms'),', and I’m happy for Gobbo to store what I add, including anything about my health or wellbeing (see the ',dl('privacy','Privacy policy'),').'])]))}
+  var keep=null;if(m==='in'||m==='up'){keep=h('input',{type:'checkbox',id:'sbkeep'});keep.checked=keepOn();f.appendChild(h('label',{class:'sbkeep',for:'sbkeep'},[keep,h('span',{text:'Keep me signed in on this device'})]))}
+  f.appendChild(go);f.appendChild(msg);
+  function say(t,bad){msg.textContent=t;msg.classList.toggle('bad',!!bad)}
+  f.addEventListener('submit',async function(e){e.preventDefault();var email=em&&em.inp.value.trim(),pass=pw&&pw.inp.value;
+   if(em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){say('That email doesn’t look quite right.',1);em.inp.focus();return}
+   if(pw&&m!=='in'&&pass.length<8){say('Passwords need at least 8 characters.',1);pw.inp.focus();return}
+   if(pw&&m==='in'&&!pass){say('Pop your password in.',1);pw.inp.focus();return}
+   if(agree&&!agree.checked){say('Please tick the box to say you’re happy with the terms and privacy policy.',1);agree.focus();return}
+   if(agree){S.consent={terms:GOBBO_UPDATED,privacy:GOBBO_UPDATED,age:GOBBO_MINAGE,health:true,at:new Date().toISOString()};try{save()}catch(e){}}
+   if(keep){if(keep.checked)localStorage.removeItem(KEEP);else localStorage.setItem(KEEP,'0')}
+   go.disabled=true;say('One moment…');var back=location.origin+location.pathname,r;
+   try{
+    if(m==='in')r=await sb.auth.signInWithPassword({email:email,password:pass});
+    else if(m==='up'){r=await sb.auth.signUp({email:email,password:pass,options:{emailRedirectTo:back}});
+     if(!r.error&&r.data&&r.data.user&&Array.isArray(r.data.user.identities)&&r.data.user.identities.length===0){
+      var r2=await sb.auth.signInWithPassword({email:email,password:pass});
+      if(r2.error){go.disabled=false;say('You already have an account with that email. Tap “I already have an account” to sign in, or reset your password.',1);return}
+      r=r2;m='in'}}
+    else if(m==='reset')r=await sb.auth.resetPasswordForEmail(email,{redirectTo:back});
+    else r=await sb.auth.updateUser({password:pass});
+   }catch(err){r={error:err}}
+   go.disabled=false;
+   if(r.error){var t=String(r.error.message||'');say(/invalid login/i.test(t)?'That email and password don’t match. Try again, or reset your password.':/already registered/i.test(t)?'There’s already an account with that email. Try signing in.':/not confirmed/i.test(t)?'Please confirm your email first. The link is in your inbox.':/rate|seconds/i.test(t)?'Too many tries just now. Wait a minute and try again.':'Something went wrong: '+t,1);return}
+   if(m==='up'&&!(r.data&&r.data.session)){say('Nearly there! Check your email and tap the link to confirm your account.');return}
+   if(m==='reset'){say('If that email has an account, a reset link is on its way.');return}
+   if(m==='new'){say('Password saved.');setTimeout(closeAuth,700);return}
+  });
+  card.appendChild(f);
+  var links=h('div',{class:'sblinks'});
+  if(m==='in'){links.appendChild(h('button',{type:'button',class:'sblink',onclick:function(){draw('reset')}},['Forgot password?']));links.appendChild(h('button',{type:'button',class:'sblink',onclick:function(){draw('up')}},['New here? Create an account']))}
+  else if(m!=='new')links.appendChild(h('button',{type:'button',class:'sblink',onclick:function(){draw('in')}},['I already have an account']));
+  card.appendChild(links);
+  if(m!=='new')card.appendChild(h('button',{type:'button',class:'sbskip',onclick:function(){localStorage.setItem(LOCAL_ONLY,'1');closeAuth()}},['Not now, just use this device']));
+  card.appendChild(h('p',{class:'sbfine',text:'An account keeps your things safe and the same on every device.'}));
+  card.appendChild(h('p',{class:'sbfine sblegal'},['privacy','terms','cookies','contact'].map(function(k){return h('button',{type:'button',class:'sbtxtlink',onclick:function(){docView(k)}},[LEGAL[k].t])})));
+  setTimeout(function(){var i=card.querySelector('input');if(i&&!matchMedia('(pointer:coarse)').matches)i.focus()},60);
+ }
+ draw(mode);
+}
+window.gobboSignIn=openAuth;
+
+
+/* onboarding waits until we know whose data this is */
+var _welStart=welStart;
+function authUp(){return !!document.querySelector('.sbauth')}
+welStart=function(){if(authUp()||welWait){welWait=true;return}return _welStart.apply(this,arguments)};
+function welGo(){welWait=false;if(!(S.welcome>=6)&&!authUp())setTimeout(function(){if(!(S.welcome>=6)&&!authUp())_welStart()},300)}
+/* ---------- account sheet (replaces the old preview) ---------- */
+acctHub=function(){drawer('🧌 Your account',function(d,done,re){
+ if(user){d.appendChild(h('p',{class:'sbacct'},[h('span',{text:'Signed in as '}),h('b',{text:user.email||''})]));
+  d.appendChild(h('p',{class:'empty',text:'Everything you change saves to your account and shows up on your other devices.'}));
+  d.appendChild(h('div',{class:'q'},[h('button',{type:'button',class:'btn sm',onclick:function(){done();openAuth('new')}},['Change password']),
+   h('button',{type:'button',class:'btn sm',onclick:function(){done();logOut()}},['Log out'])]))}
+ else{d.appendChild(h('p',{class:'empty',text:'Make a free account to keep your Gobbo safe and the same on every device. What’s on this device comes with you.'}));
+  d.appendChild(h('div',{class:'q'},[h('button',{type:'button',class:'btn pri sm',onclick:function(){done();openAuth('up')}},['Create account']),h('button',{type:'button',class:'btn sm',onclick:function(){done();openAuth('in')}},['Sign in'])]))}
+})};
+
+
+async function logOut(force){clearTimeout(pushT);var ok=false;try{ok=await push()}catch(e){}
+ if(!ok&&!force){drawer('🚪 Log out',function(d,done){d.appendChild(h('p',{text:'We couldn’t save your latest changes to your account just now, so logging out would lose them. Check your internet and try again.'}));d.appendChild(h('div',{class:'q'},[h('button',{type:'button',class:'btn pri sm',onclick:function(){done();logOut()}},['Try again']),h('button',{type:'button',class:'btn sm',onclick:function(){done();logOut(true)}},['Log out anyway'])]))});return}
+ try{await sb.auth.signOut()}catch(e){}signedOut();
+ try{localStorage.removeItem(KEY);localStorage.removeItem(OWNER);localStorage.removeItem(LOCAL_ONLY);localStorage.removeItem(BK_DAY)}catch(e){}
+ location.reload()}
+window.gobboLogOut=logOut;
+acctBox=function(){var b=h('div',{class:'box acb'},[h('h2',{text:'👤 Account',style:'margin:0 0 6px'})]);
+ if(user){b.appendChild(h('p',{class:'acmute'},[h('span',{text:'Logged in as '}),h('b',{text:user.email||''})]));
+  b.appendChild(h('div',{class:'q'},[h('button',{type:'button',class:'btn sm',onclick:function(){acctHub()}},['Account settings']),h('button',{type:'button',class:'btn sm',onclick:logOut},['Log out'])]))}
+ else{b.appendChild(h('p',{class:'acmute',text:'You’re using Gobbo on this device only. Make a free account to keep everything safe and on all your devices.'}));
+  b.appendChild(h('div',{class:'q'},[h('button',{type:'button',class:'btn pri sm',onclick:function(){openAuth('up')}},['Create account']),h('button',{type:'button',class:'btn sm',onclick:function(){openAuth('in')}},['Log in'])]))}
+ return b};
+
+/* ---------- policies, download and delete ---------- */
+function docView(k){var D=LEGAL[k];if(!D)return;var d=h('div',{class:'sbinfo sbdocw',role:'dialog','aria-modal':'true','aria-label':D.t});
+ var tabs=h('div',{class:'sbdoctabs'},['privacy','terms','cookies','contact'].map(function(x){return h('button',{type:'button',class:'sbdoctab'+(x===k?' on':''),'aria-pressed':String(x===k),onclick:function(){d.remove();docView(x)}},[LEGAL[x].t])}));
+ var body=h('div',{class:'sbdocbody'},[h('h2',{text:D.t})]);D.s.forEach(function(sec){body.appendChild(h('h3',{text:sec[0]}));sec[1].forEach(function(p){body.appendChild(h('p',{text:p}))})});
+ var close=h('button',{type:'button',class:'btn sm sbdocx','aria-label':'Close'},['Close']);close.onclick=function(){d.remove()};
+ var box=h('div',{class:'sbinfob sbdoc'},[h('div',{class:'sbdochead'},[tabs,close]),body]);d.appendChild(box);
+ d.addEventListener('click',function(e){if(e.target===d)d.remove()});d.addEventListener('keydown',function(e){if(e.key==='Escape')d.remove()});document.body.appendChild(d);close.focus()}
+window.gobboDoc=docView;
+function downloadData(){try{var data=packState();data._exported=new Date().toISOString();data._account=user?user.email:null;var b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='gobbo-data-'+ymd(t0())+'.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},1000);setStatus('📦 Your data is downloading')}catch(e){setStatus('⚠️ Couldn’t download your data')}}
+async function deleteAll(){if(user){var r=await sb.rpc('delete_my_account');if(r.error)return false;try{await sb.auth.signOut()}catch(e){}signedOut()}
+ try{localStorage.removeItem(KEY);localStorage.removeItem(OWNER);localStorage.removeItem(LOCAL_ONLY);localStorage.removeItem(BK_DAY);localStorage.removeItem(KEEP)}catch(e){}return true}
+function legalHub(){drawer('🔒 Privacy & your data',function(d,done){
+ d.appendChild(h('p',{class:'empty',text:'Gobbo never sells your data, shows adverts or tracks you. Only you can see what you add.'}));
+ var docs=h('div',{class:'q',style:'flex-wrap:wrap'});['privacy','terms','cookies','contact'].forEach(function(k){docs.appendChild(h('button',{type:'button',class:'btn sm',onclick:function(){docView(k)}},[LEGAL[k].t]))});d.appendChild(docs);
+ d.appendChild(h('h3',{text:'📦 Download my data'}));d.appendChild(h('p',{class:'empty',text:'Get a copy of everything you’ve added to Gobbo, as a file you can keep.'}));
+ d.appendChild(h('div',{class:'q'},[h('button',{type:'button',class:'btn sm',onclick:downloadData},['Download my data'])]));
+ d.appendChild(h('h3',{text:user?'🗑️ Delete my account':'🗑️ Delete my Gobbo from this device'}));
+ var zone=h('div');d.appendChild(zone);
+ function step1(){zone.textContent='';zone.appendChild(h('p',{class:'empty',text:user?'This permanently deletes your account, everything in it and all its backups. It can’t be undone. You might like to download your data first.':'This permanently deletes everything Gobbo has saved on this device. It can’t be undone.'}));
+  zone.appendChild(h('div',{class:'q'},[h('button',{type:'button',class:'btn sm sbdanger',onclick:step2},[user?'Delete my account':'Delete everything'])]))}
+ function step2(){zone.textContent='';zone.appendChild(h('p',{},[h('b',{text:'Are you sure? '}),h('span',{text:'Everything will be gone for good.'})]));var msg=h('p',{class:'empty',role:'status'});
+  var yes=h('button',{type:'button',class:'btn sm sbdanger',onclick:async function(){yes.disabled=true;msg.textContent='Deleting…';var ok=false;try{ok=await deleteAll()}catch(e){}if(!ok){yes.disabled=false;msg.textContent='Something went wrong and nothing was deleted. Please check your internet and try again, or email '+GOBBO_MAIL+'.';return}location.reload()}},['Yes, delete everything']);
+  zone.appendChild(h('div',{class:'q'},[h('button',{type:'button',class:'btn sm',onclick:step1},['No, keep it']),yes]));zone.appendChild(msg)}
+ step1()})}
+window.gobboLegal=legalHub;
+/* ---------- start ---------- */
+sb.auth.onAuthStateChange(function(ev,session){
+ if(ev==='PASSWORD_RECOVERY'){setTimeout(function(){openAuth('new')},50);return}
+ if(session&&session.user){if(!user||user.id!==session.user.id)setTimeout(function(){signedIn(session.user)},0)}
+ else if(ev==='SIGNED_OUT')signedOut();
+});
+sb.auth.getSession().then(function(r){var s=r.data&&r.data.session;
+ if(s&&s.user)return;
+ if(!keepOn()&&localStorage.getItem(OWNER)){try{localStorage.removeItem(KEY);localStorage.removeItem(OWNER);localStorage.removeItem(KEEP)}catch(e){}location.reload();return}
+ if(/type=recovery/.test(location.hash))return;
+ if(!localStorage.getItem(LOCAL_ONLY))openAuth(S.welcome?'in':'up');
+});
 })();
 
 spot();
